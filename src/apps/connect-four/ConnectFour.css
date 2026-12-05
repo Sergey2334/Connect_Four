@@ -1,0 +1,519 @@
+.c4-cockpit-page {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.c4-cockpit-shell {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Header Panel */
+.c4-header-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.c4-title-panel {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 96px;
+    background: linear-gradient(
+            180deg,
+            rgba(189, 52, 254, 0.08) 0%,
+            transparent 100%
+    );
+}
+
+.c4-title-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.c4-title-actions {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.c4-main-title {
+    margin: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--text-h);
+    text-align: center;
+}
+
+.c4-title-accent {
+    color: var(--accent);
+}
+
+/* iOS Spring Pill Switch */
+.c4-ios-switch {
+    width: 56px;
+    height: 30px;
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--accent-border);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+
+    &.is-dark {
+        justify-content: flex-end;
+        background: linear-gradient(
+                135deg,
+                rgba(189, 52, 254, 0.24),
+                rgba(65, 209, 255, 0.18)
+        );
+        box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    &.is-light {
+        justify-content: flex-start;
+        background: linear-gradient(
+                135deg,
+                rgba(245, 158, 11, 0.22),
+                rgba(139, 44, 245, 0.14)
+        );
+        border-color: rgba(217, 119, 6, 0.45);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+}
+
+.c4-ios-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.c4-ios-switch.is-dark .c4-ios-thumb {
+    background: linear-gradient(135deg, #bd34fe, #7c3aed);
+}
+
+.c4-ios-switch.is-light .c4-ios-thumb {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+}
+
+/* Middle 3-Column Wireframe Cockpit: Left STATS | Center BOARD | Right CONFIG */
+.c4-cockpit-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 265px 1fr 295px;
+    text-align: left;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.c4-side-panel {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.c4-stats-panel {
+    border-right: 1px solid var(--border);
+
+    @media (max-width: 1024px) {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+.c4-config-panel {
+    border-left: 1px solid var(--border);
+
+    @media (max-width: 1024px) {
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+}
+
+.c4-panel-heading {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.c4-stat-block {
+    background: var(--social-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &.is-active {
+        border-color: var(--accent-border);
+        box-shadow: 0 0 16px var(--accent-glow);
+    }
+}
+
+.c4-stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.c4-stat-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+/* Config Inputs & Controls */
+.c4-control-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.c4-input {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-h);
+    font-family: var(--sans);
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+
+    &:disabled {
+        opacity: 0.55;
+    }
+}
+
+.c4-range {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.c4-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.c4-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &.is-selected {
+        border-color: var(--text-h);
+        transform: scale(1.14);
+    }
+
+    &:disabled {
+        opacity: 0.25;
+        cursor: not-allowed;
+    }
+}
+
+.c4-toggle-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-h);
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover:not(:disabled) {
+        border-color: var(--accent-border);
+    }
+
+    &.is-on {
+        background: var(--accent-bg);
+        border-color: var(--accent-border);
+        color: var(--accent);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+/* Center Board Arena with Subtle Vite Purple Spotlight */
+.c4-board-arena {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: radial-gradient(
+            circle at 50% 50%,
+            var(--accent-bg) 0%,
+            transparent 68%
+    );
+}
+
+.c4-preview-row,
+.c4-board,
+.c4-col-numbers {
+    width: 100%;
+    max-width: 480px;
+    display: grid;
+    gap: 6px;
+}
+
+.c4-preview-row {
+    height: 32px;
+}
+
+.c4-preview-slot {
+    display: grid;
+    place-items: center;
+}
+
+.c4-preview-token {
+    width: 66%;
+    aspect-ratio: 1;
+    max-width: 28px;
+    border-radius: 50%;
+}
+
+.c4-board {
+    background: var(--code-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.c4-cell {
+    aspect-ratio: 1;
+    background: transparent;
+    border: none;
+    padding: 3px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:disabled {
+        cursor: default;
+    }
+
+    &.is-col-hovered {
+        background: var(--accent-bg);
+    }
+}
+
+.c4-cell-hole {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.c4-token {
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+}
+
+.c4-token.is-winner-pulse {
+    animation: c4WinnerPulse 0.9s infinite alternate;
+}
+
+@keyframes c4WinnerPulse {
+    from {
+        transform: scale(0.94);
+    }
+    to {
+        transform: scale(1.06);
+    }
+}
+
+.c4-col-numbers {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+}
+
+/* Bottom Wireframe Dock: GAME MESSAGES + UNDO */
+.c4-bottom-dock {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    text-align: left;
+    background: var(--social-bg);
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.c4-messages-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.c4-dock-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Modal (Features Guide - Assignment Page 2 Requirement) */
+.c4-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 9, 13, 0.78);
+    backdrop-filter: blur(6px);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    z-index: 50;
+}
+
+.c4-modal-panel {
+    width: 100%;
+    max-width: 640px;
+    max-height: 85svh;
+    background: var(--bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    overflow: hidden;
+}
+
+.c4-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.c4-features-list {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.c4-feature-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--social-bg);
+}
+
+/* Simple HTML Table Board (Always Perfect Circles) */
+.c4-table {
+    --cell-size: 54px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 6px;
+    background: var(--code-bg);
+    border: 2px solid var(--accent-border);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+}
+
+.c4-td {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    min-width: var(--cell-size);
+    min-height: var(--cell-size);
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.12s ease;
+
+    &:hover {
+        transform: scale(1.06);
+    }
+}
+
+.c4-disc {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.2s ease;
+}
