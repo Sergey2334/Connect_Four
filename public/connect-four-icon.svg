@@ -1,31 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Connect Four tab icon">
-    <!-- Blue board -->
-    <rect x="4" y="8" width="56" height="50" rx="8" fill="#1D4ED8" />
-    <rect x="10" y="58" width="6" height="4" rx="2" fill="#1E3A8A" />
-    <rect x="48" y="58" width="6" height="4" rx="2" fill="#1E3A8A" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" fill="none">
+<defs>
+    <linearGradient id="frameGrad" x1="12" y1="12" x2="248" y2="248" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#221e35" />
+        <stop offset="100%" stop-color="#141120" />
+    </linearGradient>
 
-    <!-- 4x4 grid of discs (winning red diagonal from bottom-left to top-right) -->
-    <!-- Row 1 (top) -->
-    <circle cx="16" cy="18" r="5" fill="#0F172A" />
-    <circle cx="27" cy="18" r="5" fill="#FACC15" />
-    <circle cx="38" cy="18" r="5" fill="#0F172A" />
-    <circle cx="49" cy="18" r="5" fill="#FACC15" />
+    <radialGradient id="redDisc" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ff7b7b" />
+        <stop offset="45%" stop-color="#ef4444" />
+        <stop offset="100%" stop-color="#991b1b" />
+    </radialGradient>
 
-    <!-- Row 2 -->
-    <circle cx="16" cy="29" r="5" fill="#0F172A" />
-    <circle cx="27" cy="29" r="5" fill="#0F172A" />
-    <circle cx="38" cy="29" r="5" fill="#EF4444" />
-    <circle cx="49" cy="29" r="5" fill="#EF4444" />
+    <radialGradient id="goldDisc" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fde68a" />
+        <stop offset="45%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#92400e" />
+    </radialGradient>
 
-    <!-- Row 3 -->
-    <circle cx="16" cy="40" r="5" fill="#FACC15" />
-    <circle cx="27" cy="40" r="5" fill="#EF4444" />
-    <circle cx="38" cy="40" r="5" fill="#FACC15" />
-    <circle cx="49" cy="40" r="5" fill="#EF4444" />
+    <filter id="redGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="4" result="blur" />
+        <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+        </feMerge>
+    </filter>
+</defs>
 
-    <!-- Row 4 (bottom) -->
-    <circle cx="16" cy="51" r="5" fill="#EF4444" />
-    <circle cx="27" cy="51" r="5" fill="#FACC15" />
-    <circle cx="38" cy="51" r="5" fill="#EF4444" />
-    <circle cx="49" cy="51" r="5" fill="#FACC15" />
+<!-- Outer Board Frame -->
+<rect x="12" y="12" width="236" height="236" rx="22" fill="url(#frameGrad)" stroke="#bd34fe" stroke-opacity="0.6" stroke-width="2.5" />
+
+<!-- Column Centers: 52, 104, 156, 208 | Row Centers: 52, 104, 156, 208 -->
+
+<!-- Row 1 (Top): Empty, Empty, Empty, RED (Winner #4) -->
+<circle cx="52" cy="52" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="104" cy="52" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="156" cy="52" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="208" cy="52" r="19" fill="url(#redDisc)" stroke="#ffffff" stroke-width="2" filter="url(#redGlow)" />
+
+<!-- Row 2: Empty, Empty, RED (Winner #3), Gold -->
+<circle cx="52" cy="104" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="104" cy="104" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="156" cy="104" r="19" fill="url(#redDisc)" stroke="#ffffff" stroke-width="2" filter="url(#redGlow)" />
+<circle cx="208" cy="104" r="19" fill="url(#goldDisc)" opacity="0.45" />
+
+<!-- Row 3: Empty, RED (Winner #2), Gold, Red -->
+<circle cx="52" cy="156" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="104" cy="156" r="19" fill="url(#redDisc)" stroke="#ffffff" stroke-width="2" filter="url(#redGlow)" />
+<circle cx="156" cy="156" r="19" fill="url(#goldDisc)" opacity="0.45" />
+<circle cx="208" cy="156" r="19" fill="url(#goldDisc)" opacity="0.45" />
+
+<!-- Row 4 (Bottom): RED (Winner #1), Gold, Red, Gold -->
+<circle cx="52" cy="208" r="19" fill="url(#redDisc)" stroke="#ffffff" stroke-width="2" filter="url(#redGlow)" />
+<circle cx="104" cy="208" r="19" fill="url(#goldDisc)" opacity="0.45" />
+<circle cx="156" cy="208" r="19" fill="url(#redDisc)" opacity="0.45" />
+<circle cx="208" cy="208" r="19" fill="url(#goldDisc)" opacity="0.45" />
+
+<!-- Exact 45-degree Winning Connect Line through (52,208) -> (104,156) -> (156,104) -> (208,52) -->
+<line x1="52" y1="208" x2="208" y2="52" stroke="#ef4444" stroke-width="16" stroke-linecap="round" opacity="0.32" filter="url(#redGlow)" />
+<line x1="52" y1="208" x2="208" y2="52" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6" />
+<circle cx="52" cy="208" r="5" fill="#ffffff" />
+<circle cx="208" cy="52" r="5" fill="#ffffff" />
 </svg>
