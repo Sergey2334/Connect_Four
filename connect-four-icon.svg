@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" fill="none">
+<defs>
+    <linearGradient id="frameGrad" x1="12" y1="12" x2="248" y2="248" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#221e35" />
+        <stop offset="100%" stop-color="#141120" />
+    </linearGradient>
+
+    <radialGradient id="redDisc" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ff7b7b" />
+        <stop offset="45%" stop-color="#ef4444" />
+        <stop offset="100%" stop-color="#991b1b" />
+    </radialGradient>
+
+    <radialGradient id="goldDisc" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fde68a" />
+        <stop offset="45%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#92400e" />
+    </radialGradient>
+
+    <filter id="redGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="4" result="blur" />
+        <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+        </feMerge>
+    </filter>
+</defs>
+
+<!-- Outer Board Frame -->
+<rect x="12" y="12" width="236" height="236" rx="22" fill="url(#frameGrad)" stroke="#bd34fe" stroke-opacity="0.6" stroke-width="2.5" />
+
+<!-- Column Centers: 52, 104, 156, 208 | Row Centers: 52, 104, 156, 208 -->
+
+<!-- Row 1 (Top): Empty, Empty, Empty, RED (Winner #4) -->
+<circle cx="52" cy="52" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="104" cy="52" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="156" cy="52" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="208" cy="52" r="19" fill="url(#redDisc)" stroke="#ffffff" stroke-width="2" filter="url(#redGlow)" />
+
+<!-- Row 2: Empty, Empty, RED (Winner #3), Gold -->
+<circle cx="52" cy="104" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="104" cy="104" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="156" cy="104" r="19" fill="url(#redDisc)" stroke="#ffffff" stroke-width="2" filter="url(#redGlow)" />
+<circle cx="208" cy="104" r="19" fill="url(#goldDisc)" opacity="0.45" />
+
+<!-- Row 3: Empty, RED (Winner #2), Gold, Red -->
+<circle cx="52" cy="156" r="19" fill="#0c0a12" stroke="#2d2742" stroke-width="1.5" />
+<circle cx="104" cy="156" r="19" fill="url(#redDisc)" stroke="#ffffff" stroke-width="2" filter="url(#redGlow)" />
+<circle cx="156" cy="156" r="19" fill="url(#goldDisc)" opacity="0.45" />
+<circle cx="208" cy="156" r="19" fill="url(#goldDisc)" opacity="0.45" />
+
+<!-- Row 4 (Bottom): RED (Winner #1), Gold, Red, Gold -->
+<circle cx="52" cy="208" r="19" fill="url(#redDisc)" stroke="#ffffff" stroke-width="2" filter="url(#redGlow)" />
+<circle cx="104" cy="208" r="19" fill="url(#goldDisc)" opacity="0.45" />
+<circle cx="156" cy="208" r="19" fill="url(#redDisc)" opacity="0.45" />
+<circle cx="208" cy="208" r="19" fill="url(#goldDisc)" opacity="0.45" />
+
+<!-- Exact 45-degree Winning Connect Line through (52,208) -> (104,156) -> (156,104) -> (208,52) -->
+<line x1="52" y1="208" x2="208" y2="52" stroke="#ef4444" stroke-width="16" stroke-linecap="round" opacity="0.32" filter="url(#redGlow)" />
+<line x1="52" y1="208" x2="208" y2="52" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6" />
+<circle cx="52" cy="208" r="5" fill="#ffffff" />
+<circle cx="208" cy="52" r="5" fill="#ffffff" />
+</svg>
