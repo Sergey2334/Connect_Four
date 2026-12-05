@@ -90,58 +90,5 @@ export const UI_LABELS = Object.freeze({
     MISSED_WIN_ALERT: (playerName, cols) =>
         `Blunder! ${playerName} missed a winning move in column${cols.length > 1 ? 's' : ''}: ${cols.map((c) => c + 1).join(', ')}.`,
     TIMEOUT_ALERT: (playerName) =>
-        `Time's up! ${playerName} ran out of time—turn passed automatically.`,
+        `Time's up! ${playerName} ran out of time-turn passed automatically.`,
 });
-
-export const IMPLEMENTED_FEATURES = Object.freeze([
-    {
-        id: 1,
-        title: '5-Second Undo Window',
-        description: 'After placing a token, you have a 5-second countdown to undo your move before the turn officially passes.',
-    },
-    {
-        id: 2,
-        title: 'Custom Board Dimensions',
-        description: `Configure custom rows (${BOARD_CONSTRAINTS.MIN_ROWS}–${BOARD_CONSTRAINTS.MAX_ROWS}) and columns (${BOARD_CONSTRAINTS.MIN_COLS}–${BOARD_CONSTRAINTS.MAX_COLS}) before starting any match.`,
-    },
-    {
-        id: 3,
-        title: 'Play vs. Computer (AI)',
-        description: `Challenge the Computer opponent, which simulates thinking for ${TIMER_CONFIG.AI_THINK_SEC} seconds before dropping its token.`,
-    },
-    {
-        id: 4,
-        title: 'Unique Player Color Selection',
-        description: 'Each player selects their own token color prior to the match, with automatic validation preventing duplicate colors.',
-    },
-    {
-        id: 5,
-        title: 'Post-Game Replay Mode',
-        description: `Watch a step-by-step animated replay of the entire match after game over at ${TIMER_CONFIG.REPLAY_INTERVAL_SEC}-second intervals.`,
-    },
-    {
-        id: 6,
-        title: '10-Second Turn Timer',
-        description: `Each turn is capped at ${TIMER_CONFIG.TURN_LIMIT_SEC} seconds; if time expires, the turn automatically passes to the opponent.`,
-    },
-    {
-        id: 7,
-        title: 'Persistent Cumulative Statistics',
-        description: 'At match end, each player earns points equal to their tokens placed on the board, persisted across games.',
-    },
-    {
-        id: 8,
-        title: 'Physics-Inspired Drop Animation',
-        description: 'Tokens smoothly fall from the top of the selected column into their final resting slot.',
-    },
-    {
-        id: 9,
-        title: 'Missed-Win (Blunder) Analyzer',
-        description: 'Automatically detects if a player missed an immediate winning column on their turn and displays a live text notification.',
-    },
-    {
-        id: 10,
-        title: 'Modular OOP & Finite State Machine Architecture',
-        description: 'Pure OOP game engine decoupled from React with zero race conditions and full live cockpit controls.',
-    },
-]);
