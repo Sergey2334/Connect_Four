@@ -1,14 +1,18 @@
-import {useCallback, useEffect, useState} from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-const THEME_STORAGE_KEY = 'hwww_ui_theme_v1';
+const THEME_STORAGE_KEY = 'c4_theme';
 
 export function useTheme(defaultTheme = 'dark') {
     const [theme, setTheme] = useState(() => {
         try {
-            return window.localStorage.getItem(THEME_STORAGE_KEY) || defaultTheme;
+            const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+            if (saved === 'light' || saved === 'dark') {
+                return saved;
+            }
         } catch {
-            return defaultTheme;
+            // Ignore storage access errors
         }
+        return defaultTheme;
     });
 
     useEffect(() => {
@@ -16,7 +20,7 @@ export function useTheme(defaultTheme = 'dark') {
         try {
             window.localStorage.setItem(THEME_STORAGE_KEY, theme);
         } catch {
-            // Ignore storage errors
+            // Ignore storage write errors
         }
     }, [theme]);
 
@@ -24,9 +28,5 @@ export function useTheme(defaultTheme = 'dark') {
         setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
     }, []);
 
-    return {
-        theme,
-        isDark: theme === 'dark',
-        toggleTheme,
-    };
+    return { theme, toggleTheme };
 }

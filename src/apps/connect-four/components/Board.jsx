@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { WinningLineOverlay } from './WinningLineOverlay.jsx';
 
@@ -15,15 +15,59 @@ export function Board({
                           isReplaying = false,
                       }) {
     const [hoveredCol, setHoveredCol] = useState(null);
+    const [hasFinePointer, setHasFinePointer] = useState(() =>
+        typeof window !== 'undefined'
+            ? window.matchMedia('(hover: hover) and (pointer: fine)').matches
+            : true
+    );
+    const [measuredWidth, setMeasuredWidth] = useState(() =>
+        typeof window !== 'undefined' ? Math.min(560, window.innerWidth - 24) : 560
+    );
+    const arenaRef = useRef(null);
     const tableRef = useRef(null);
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const handlePointerChange = (e) => {
+            setHasFinePointer(e.matches);
+            if (!e.matches) setHoveredCol(null);
+        };
+
+        mediaQuery.addEventListener('change', handlePointerChange);
+        return () => mediaQuery.removeEventListener('change', handlePointerChange);
+    }, []);
+
+    useEffect(() => {
+        const el = arenaRef.current;
+        if (!el) return undefined;
+
+        const updateSize = () => {
+            const safeCap = typeof window !== 'undefined' ? window.innerWidth - 22 : el.clientWidth;
+            setMeasuredWidth(Math.min(el.clientWidth, safeCap));
+        };
+
+        updateSize();
+        const observer = new ResizeObserver(updateSize);
+        observer.observe(el);
+        window.addEventListener('resize', updateSize);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('resize', updateSize);
+        };
+    }, []);
 
     const boardGrid = useMemo(
         () => grid || Array.from({ length: rows }, () => Array(cols).fill(null)),
         [grid, rows, cols]
     );
 
-    const cellSize = Math.max(26, Math.min(54, Math.floor(410 / Math.max(cols, rows))));
-    const gap = 6;
+    const isCompact = measuredWidth < 460;
+    const gap = isCompact ? (cols >= 9 ? 2 : 4) : 7;
+    const chromePadding = isCompact ? 34 : 84;
+    const usableWidth = Math.max(180, measuredWidth - chromePadding);
+    const maxCellByWidth = Math.floor((usableWidth - (cols + 1) * gap) / cols);
+    const maxCellCap = isCompact ? 46 : 64;
+    const cellSize = Math.max(14, Math.min(maxCellCap, maxCellByWidth));
 
     const winningSet = useMemo(() => {
         const set = new Set();
@@ -49,45 +93,50 @@ export function Board({
         return -1;
     };
 
-    const landingRow = canPlay ? getLandingRow(hoveredCol) : -1;
+    const showHoverPreview = canPlay && hasFinePointer;
+    const landingRow = showHoverPreview ? getLandingRow(hoveredCol) : -1;
 
     return (
-        <section className="c4-board-arena">
-            <div
-                style={{
-                    display: 'grid',
-                    gridTemplateColumns: `repeat(${cols}, ${cellSize}px)`,
-                    gap: `${gap}px`,
-                    height: `${Math.round(cellSize * 0.72)}px`,
-                    paddingInline: '12px',
-                }}
-            >
-                {Array.from({ length: cols }).map((_, colIdx) => (
-                    <div key={colIdx} style={{ display: 'grid', placeItems: 'center' }}>
-                        {canPlay && hoveredCol === colIdx && landingRow !== -1 && (
-                            <motion.div
-                                layoutId="c4-floating-disc"
-                                style={{
-                                    width: `${Math.round(cellSize * 0.68)}px`,
-                                    height: `${Math.round(cellSize * 0.68)}px`,
-                                    borderRadius: '50%',
-                                    backgroundColor: activeColor,
-                                    boxShadow: `0 0 12px ${activeColor}`,
-                                }}
-                                transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-                            />
-                        )}
-                    </div>
-                ))}
-            </div>
+        <section ref={arenaRef} className="c4-board-arena">
+            {/* Top Floating Preview Disc (Desktop Mouse Only) */}
+            {hasFinePointer && (
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: `repeat(${cols}, ${cellSize}px)`,
+                        gap: `${gap}px`,
+                        height: `${Math.round(cellSize * 0.72)}px`,
+                        paddingInline: isCompact ? '10px' : '14px',
+                    }}
+                >
+                    {Array.from({ length: cols }).map((_, colIdx) => (
+                        <div key={colIdx} style={{ display: 'grid', placeItems: 'center' }}>
+                            {showHoverPreview && hoveredCol === colIdx && landingRow !== -1 && (
+                                <motion.div
+                                    layoutId="c4-floating-disc"
+                                    style={{
+                                        width: `${Math.round(cellSize * 0.68)}px`,
+                                        height: `${Math.round(cellSize * 0.68)}px`,
+                                        borderRadius: '50%',
+                                        backgroundColor: activeColor,
+                                        boxShadow: `0 0 12px ${activeColor}`,
+                                    }}
+                                    transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+                                />
+                            )}
+                        </div>
+                    ))}
+                </div>
+            )}
 
-            <div style={{ position: 'relative', display: 'inline-block' }}>
+            <div style={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}>
                 <table
                     ref={tableRef}
                     className="c4-table"
                     style={{
                         backgroundColor: boardColor,
                         '--cell-size': `${cellSize}px`,
+                        borderSpacing: `${gap}px`,
                     }}
                     onMouseLeave={() => setHoveredCol(null)}
                 >
@@ -96,7 +145,7 @@ export function Board({
                         <tr key={rowIndex}>
                             {row.map((cell, colIndex) => {
                                 const isTargetLanding =
-                                    canPlay &&
+                                    showHoverPreview &&
                                     hoveredCol === colIndex &&
                                     landingRow === rowIndex &&
                                     cell === null;
@@ -114,7 +163,9 @@ export function Board({
                                         key={colIndex}
                                         data-cell={`${rowIndex}-${colIndex}`}
                                         className="c4-td"
-                                        onMouseEnter={() => setHoveredCol(colIndex)}
+                                        onMouseEnter={() => {
+                                            if (hasFinePointer) setHoveredCol(colIndex);
+                                        }}
                                         onClick={() => onColumnClick && onColumnClick(colIndex)}
                                     >
                                         <div
@@ -181,14 +232,14 @@ export function Board({
                     <tfoot>
                     <tr>
                         {Array.from({ length: cols }).map((_, colIdx) => {
-                            const isHovered = canPlay && hoveredCol === colIdx;
+                            const isHovered = showHoverPreview && hoveredCol === colIdx;
                             return (
                                 <th
                                     key={colIdx}
                                     style={{
                                         paddingTop: '4px',
                                         fontFamily: 'var(--mono)',
-                                        fontSize: '11px',
+                                        fontSize: isCompact ? '10px' : '12px',
                                         fontWeight: isHovered ? 800 : 600,
                                         color: isHovered ? 'var(--accent)' : 'var(--text)',
                                         textAlign: 'center',

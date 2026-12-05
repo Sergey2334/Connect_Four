@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Film, Undo2 } from 'lucide-react';
 import { useTheme } from '../../shared/hooks/useTheme.js';
 import { useSound } from '../../shared/hooks/useSound.js';
-import { ConfirmModal } from '../../shared/ui/ConfirmModal.jsx';
 import { useConnectFour } from './hooks/useConnectFour.js';
 
 import { GameTitlePanel } from './components/GameTitlePanel.jsx';
@@ -12,13 +11,18 @@ import { SettingsPanel } from './components/SettingsPanel.jsx';
 
 import './ConnectFour.css';
 
+const ConfirmModal = lazy(() =>
+    import('../../shared/ui/ConfirmModal.jsx').then((module) => ({
+        default: module.ConfirmModal,
+    }))
+);
+
 export function ConnectFourApp() {
     const { theme, toggleTheme } = useTheme('dark');
-    const { isSoundEnabled, toggleSound, sound } = useSound(true);
+    const { isSoundEnabled, toggleSound, sound } = useSound(false);
     const { config, setConfig, gameState, activeLastMove, timers, stats, actions } =
         useConnectFour(sound);
 
-    // Tracks which confirmation dialog is open: 'STATS' | 'DEFAULTS' | null
     const [confirmType, setConfirmType] = useState(null);
 
     const handleConfirmAction = () => {
@@ -57,7 +61,7 @@ export function ConnectFourApp() {
                         boardColor={config.boardColor}
                         activeColor={gameState.currentPlayer.color}
                         canPlay={
-                            timers.isGameRunning &&
+                            !gameState.isGameOver &&
                             !timers.isReplaying &&
                             !gameState.currentPlayer.isComputer
                         }
@@ -110,7 +114,7 @@ export function ConnectFourApp() {
                                     ? `Computer (AI) is thinking... (${timers.aiSecondsLeft}s)`
                                     : timers.isGameRunning
                                         ? `${gameState.currentPlayer.name}'s turn — click any column to drop.`
-                                        : 'Configure your settings on the right and click Start Game!')}
+                                        : 'Click any column or press Start Game to begin!')}
                         </p>
                     </div>
 
@@ -140,20 +144,23 @@ export function ConnectFourApp() {
                 </footer>
             </div>
 
-            {/* Shared Confirmation Modal for Reset Stats & Reset Defaults */}
-            <ConfirmModal
-                isOpen={confirmType !== null}
-                title={confirmType === 'STATS' ? 'Reset Statistics?' : 'Reset to Defaults?'}
-                message={
-                    confirmType === 'STATS'
-                        ? 'This will permanently clear all saved wins and cumulative player points.'
-                        : 'This will restore board size, names, colors, and timers back to their default settings.'
-                }
-                confirmLabel={confirmType === 'STATS' ? 'Reset Stats' : 'Restore Defaults'}
-                isDanger={confirmType === 'STATS'}
-                onConfirm={handleConfirmAction}
-                onCancel={() => setConfirmType(null)}
-            />
+            {confirmType !== null && (
+                <Suspense fallback={null}>
+                    <ConfirmModal
+                        isOpen
+                        title={confirmType === 'STATS' ? 'Reset Statistics?' : 'Reset to Defaults?'}
+                        message={
+                            confirmType === 'STATS'
+                                ? 'This will permanently clear all saved wins and cumulative player points.'
+                                : 'This will restore board size, names, colors, and timers back to their default settings.'
+                        }
+                        confirmLabel={confirmType === 'STATS' ? 'Reset Stats' : 'Restore Defaults'}
+                        isDanger={confirmType === 'STATS'}
+                        onConfirm={handleConfirmAction}
+                        onCancel={() => setConfirmType(null)}
+                    />
+                </Suspense>
+            )}
         </div>
     );
 }
