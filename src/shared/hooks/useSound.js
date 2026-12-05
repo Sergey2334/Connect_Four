@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
-import { SoundService } from '../services/SoundService.js';
+import {useCallback, useRef, useState} from 'react';
+import {SoundService} from '../services/SoundService.js';
 
 export function useSound(initialEnabled = true) {
     const soundRef = useRef(null);

@@ -43,19 +43,19 @@ export const TIMER_CONFIG = Object.freeze({
 });
 
 export const BOARD_THEME_COLORS = [
-    { id: 'default', label: 'Theme Default', value: 'var(--code-bg)' },
-    { id: 'classic-blue', label: 'Classic Blue', value: '#1d4ed8' },
-    { id: 'royal-purple', label: 'Royal Purple', value: '#581c87' },
-    { id: 'emerald-dark', label: 'Deep Emerald', value: '#065f46' },
+    {id: 'default', label: 'Theme Default', value: 'var(--code-bg)'},
+    {id: 'classic-blue', label: 'Classic Blue', value: '#1d4ed8'},
+    {id: 'royal-purple', label: 'Royal Purple', value: '#581c87'},
+    {id: 'emerald-dark', label: 'Deep Emerald', value: '#065f46'},
 ];
 
 export const PLAYER_COLORS = Object.freeze([
-    { id: 'crimson', label: 'Crimson Red', hex: '#ef4444', glow: 'rgba(239, 68, 68, 0.45)' },
-    { id: 'amber', label: 'Solar Gold', hex: '#f59e0b', glow: 'rgba(245, 158, 11, 0.45)' },
-    { id: 'emerald', label: 'Emerald Green', hex: '#10b981', glow: 'rgba(16, 185, 129, 0.45)' },
-    { id: 'azure', label: 'Electric Blue', hex: '#3b82f6', glow: 'rgba(59, 130, 246, 0.45)' },
-    { id: 'violet', label: 'Royal Violet', hex: '#8b5cf6', glow: 'rgba(139, 92, 246, 0.45)' },
-    { id: 'rose', label: 'Neon Pink', hex: '#ec4899', glow: 'rgba(236, 72, 153, 0.45)' },
+    {id: 'crimson', label: 'Crimson Red', hex: '#ef4444', glow: 'rgba(239, 68, 68, 0.45)'},
+    {id: 'amber', label: 'Solar Gold', hex: '#f59e0b', glow: 'rgba(245, 158, 11, 0.45)'},
+    {id: 'emerald', label: 'Emerald Green', hex: '#10b981', glow: 'rgba(16, 185, 129, 0.45)'},
+    {id: 'azure', label: 'Electric Blue', hex: '#3b82f6', glow: 'rgba(59, 130, 246, 0.45)'},
+    {id: 'violet', label: 'Royal Violet', hex: '#8b5cf6', glow: 'rgba(139, 92, 246, 0.45)'},
+    {id: 'rose', label: 'Neon Pink', hex: '#ec4899', glow: 'rgba(236, 72, 153, 0.45)'},
 ]);
 
 export const STORAGE_KEYS = Object.freeze({

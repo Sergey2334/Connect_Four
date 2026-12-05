@@ -1,13 +1,13 @@
-import { useCallback, useState } from 'react';
+import {useCallback, useState} from 'react';
 import {
     BOARD_CONSTRAINTS,
     GAME_MODE,
     PLAYER_COLORS,
     TIMER_CONFIG,
 } from '../config/gameConfig.js';
-import { ConnectFourGame } from '../models/ConnectFourGame.js';
+import {ConnectFourGame} from '../models/ConnectFourGame.js';
 
-export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameState }) {
+export function useGameConfig({gameRef, isGameRunning, isReplaying, setGameState}) {
     const [rows, setRowsState] = useState(BOARD_CONSTRAINTS.DEFAULT_ROWS);
     const [cols, setColsState] = useState(BOARD_CONSTRAINTS.DEFAULT_COLS);
     const [mode, setModeState] = useState(GAME_MODE.PVP);
@@ -24,7 +24,7 @@ export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameStat
 
     const buildPlayersList = useCallback(
         (targetMode = mode) => [
-            { id: 'P1', name: p1Name.trim() || 'Player 1', color: p1Color, isComputer: false },
+            {id: 'P1', name: p1Name.trim() || 'Player 1', color: p1Color, isComputer: false},
             {
                 id: 'P2',
                 name: targetMode === GAME_MODE.PVE ? 'Computer (AI)' : p2Name.trim() || 'Player 2',
@@ -38,7 +38,7 @@ export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameStat
     const syncSnapshot = useCallback(() => {
         const snap = gameRef.current.getStateSnapshot();
         setGameState((prev) =>
-            isReplaying ? { ...snap, grid: prev.grid, statusMessage: prev.statusMessage } : snap
+            isReplaying ? {...snap, grid: prev.grid, statusMessage: prev.statusMessage} : snap
         );
     }, [gameRef, isReplaying, setGameState]);
 
@@ -88,7 +88,7 @@ export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameStat
     const updateP1Name = useCallback(
         (name) => {
             setP1Name(name);
-            gameRef.current.updatePlayer(0, { name: name || 'Player 1' });
+            gameRef.current.updatePlayer(0, {name: name || 'Player 1'});
             syncSnapshot();
         },
         [gameRef, syncSnapshot]
@@ -97,7 +97,7 @@ export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameStat
     const updateP2Name = useCallback(
         (name) => {
             setP2Name(name);
-            gameRef.current.updatePlayer(1, { name: name || 'Player 2' });
+            gameRef.current.updatePlayer(1, {name: name || 'Player 2'});
             syncSnapshot();
         },
         [gameRef, syncSnapshot]
@@ -108,7 +108,7 @@ export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameStat
             if (color === p2Color) return;
             const oldColor = p1Color;
             setP1Color(color);
-            gameRef.current.updatePlayer(0, { color });
+            gameRef.current.updatePlayer(0, {color});
             if (isReplaying) recolorReplayGrid(oldColor, color);
             else setGameState(gameRef.current.getStateSnapshot());
         },
@@ -120,7 +120,7 @@ export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameStat
             if (color === p1Color) return;
             const oldColor = p2Color;
             setP2Color(color);
-            gameRef.current.updatePlayer(1, { color });
+            gameRef.current.updatePlayer(1, {color});
             if (isReplaying) recolorReplayGrid(oldColor, color);
             else setGameState(gameRef.current.getStateSnapshot());
         },
@@ -145,7 +145,7 @@ export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameStat
         setAiThinkSec(TIMER_CONFIG.AI_THINK_SEC);
         setReplayIntervalSec(TIMER_CONFIG.REPLAY_INTERVAL_SEC);
 
-        gameRef.current.updatePlayer(0, { name: 'Player 1', color: dP1Color });
+        gameRef.current.updatePlayer(0, {name: 'Player 1', color: dP1Color});
         gameRef.current.updatePlayer(1, {
             name: mode === GAME_MODE.PVE ? 'Computer (AI)' : 'Player 2',
             color: dP2Color,
@@ -162,8 +162,8 @@ export function useGameConfig({ gameRef, isGameRunning, isReplaying, setGameStat
             setColsState(dCols);
             setModeState(GAME_MODE.PVP);
             gameRef.current = new ConnectFourGame(dRows, dCols, [
-                { id: 'P1', name: 'Player 1', color: dP1Color, isComputer: false },
-                { id: 'P2', name: 'Player 2', color: dP2Color, isComputer: false },
+                {id: 'P1', name: 'Player 1', color: dP1Color, isComputer: false},
+                {id: 'P2', name: 'Player 2', color: dP2Color, isComputer: false},
             ]);
         }
         setGameState(gameRef.current.getStateSnapshot());

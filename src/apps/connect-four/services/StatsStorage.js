@@ -1,4 +1,4 @@
-import { STORAGE_KEYS } from '../config/gameConfig.js';
+import {STORAGE_KEYS} from '../config/gameConfig.js';
 
 const DEFAULT_STATS = {
     p1Points: 0,
@@ -12,9 +12,9 @@ export class StatsStorage {
     static load() {
         try {
             const raw = window.localStorage.getItem(STORAGE_KEYS.PLAYER_STATS);
-            return raw ? { ...DEFAULT_STATS, ...JSON.parse(raw) } : { ...DEFAULT_STATS };
+            return raw ? {...DEFAULT_STATS, ...JSON.parse(raw)} : {...DEFAULT_STATS};
         } catch {
-            return { ...DEFAULT_STATS };
+            return {...DEFAULT_STATS};
         }
     }
 
@@ -27,7 +27,7 @@ export class StatsStorage {
     }
 
     static clear() {
-        const empty = { ...DEFAULT_STATS };
+        const empty = {...DEFAULT_STATS};
         this.save(empty);
         return empty;
     }

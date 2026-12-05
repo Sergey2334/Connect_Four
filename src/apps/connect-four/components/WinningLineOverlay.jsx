@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import {useEffect, useState} from 'react';
+import {motion} from 'framer-motion';
 
 export function WinningLineOverlay({
                                        tableRef,
@@ -60,10 +60,10 @@ export function WinningLineOverlay({
                 strokeWidth={Math.round(cellSize * 0.52)}
                 strokeLinecap="round"
                 opacity={0.28}
-                style={{ filter: `blur(${Math.round(cellSize * 0.18)}px)` }}
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ delay: 0.22, duration: 0.45, ease: 'easeOut' }}
+                style={{filter: `blur(${Math.round(cellSize * 0.18)}px)`}}
+                initial={{pathLength: 0}}
+                animate={{pathLength: 1}}
+                transition={{delay: 0.22, duration: 0.45, ease: 'easeOut'}}
             />
 
             {/* Sleek Translucent Energy Thread */}
@@ -77,16 +77,16 @@ export function WinningLineOverlay({
                 strokeLinecap="round"
                 strokeDasharray="6 6"
                 opacity={0.85}
-                style={{ filter: `drop-shadow(0 0 6px ${winnerColor})` }}
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ delay: 0.22, duration: 0.45, ease: 'easeOut' }}
+                style={{filter: `drop-shadow(0 0 6px ${winnerColor})`}}
+                initial={{pathLength: 0}}
+                animate={{pathLength: 1}}
+                transition={{delay: 0.22, duration: 0.45, ease: 'easeOut'}}
             />
 
             {/* Glowing Endpoint Dots */}
             {[
-                { x: coords.x1, y: coords.y1 },
-                { x: coords.x2, y: coords.y2 },
+                {x: coords.x1, y: coords.y1},
+                {x: coords.x2, y: coords.y2},
             ].map((pt, idx) => (
                 <motion.circle
                     key={idx}
@@ -94,10 +94,10 @@ export function WinningLineOverlay({
                     cy={pt.y}
                     r={Math.max(4, Math.round(cellSize * 0.11))}
                     fill="#ffffff"
-                    style={{ filter: `drop-shadow(0 0 8px ${winnerColor})` }}
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 0.95 }}
-                    transition={{ delay: 0.25 + idx * 0.2, duration: 0.25 }}
+                    style={{filter: `drop-shadow(0 0 8px ${winnerColor})`}}
+                    initial={{scale: 0, opacity: 0}}
+                    animate={{scale: 1, opacity: 0.95}}
+                    transition={{delay: 0.25 + idx * 0.2, duration: 0.25}}
                 />
             ))}
         </svg>

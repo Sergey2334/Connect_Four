@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
-import { Award, Bot, Clock, RotateCcw, Trophy } from 'lucide-react';
-import { TIMER_CONFIG } from '../config/gameConfig.js';
+import {motion} from 'framer-motion';
+import {Award, Bot, Clock, RotateCcw, Trophy} from 'lucide-react';
+import {TIMER_CONFIG} from '../config/gameConfig.js';
 
 export function StatsPanel({
                                gameState,
@@ -10,8 +10,8 @@ export function StatsPanel({
                                aiThinkSec = TIMER_CONFIG.AI_THINK_SEC,
                                onResetStats,
                            }) {
-    const { players, currentPlayer } = gameState;
-    const { isGameRunning, turnSecondsLeft, aiSecondsLeft } = timers;
+    const {players, currentPlayer} = gameState;
+    const {isGameRunning, turnSecondsLeft, aiSecondsLeft} = timers;
 
     const p1 = players[0];
     const p2 = players[1];
@@ -31,11 +31,11 @@ export function StatsPanel({
                 <button
                     type="button"
                     className="counter"
-                    style={{ padding: '3px 8px', fontSize: '11px' }}
+                    style={{padding: '3px 8px', fontSize: '11px'}}
                     onClick={onResetStats}
                     title="Reset saved statistics"
                 >
-                    <RotateCcw size={12} />
+                    <RotateCcw size={12}/>
                     <span>Reset</span>
                 </button>
             </div>
@@ -59,8 +59,8 @@ export function StatsPanel({
                         position: 'relative',
                         transformStyle: 'preserve-3d',
                     }}
-                    animate={{ rotateY: isP2Turn ? 180 : 0 }}
-                    transition={{ duration: 0.55, ease: 'easeInOut' }}
+                    animate={{rotateY: isP2Turn ? 180 : 0}}
+                    transition={{duration: 0.55, ease: 'easeInOut'}}
                 >
                     {/* Front Face: Player 1 Color */}
                     <div
@@ -119,7 +119,7 @@ export function StatsPanel({
                             color: activeRemaining <= 3 ? '#ef4444' : 'var(--accent)',
                         }}
                     >
-                        <Clock size={13} />
+                        <Clock size={13}/>
                         <span>
               {activeRemaining}s / {activeTotal}s
             </span>
@@ -138,7 +138,7 @@ export function StatsPanel({
                         key={player.id}
                         className={`c4-stat-block ${isCurrent ? 'is-active' : ''}`}
                     >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
               <span
                   style={{
                       width: '16px',
@@ -149,7 +149,7 @@ export function StatsPanel({
                   }}
               />
                             <span className="c4-stat-value">{player.name}</span>
-                            {player.isComputer && <Bot size={14} />}
+                            {player.isComputer && <Bot size={14}/>}
                         </div>
 
                         <div
@@ -162,13 +162,13 @@ export function StatsPanel({
                                 color: 'var(--text)',
                             }}
                         >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <Award size={13} style={{ color: '#10b981' }} />
+                            <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
+                                <Award size={13} style={{color: '#10b981'}}/>
                                 <span>{playerWins} wins</span>
                             </div>
 
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <Trophy size={13} style={{ color: 'var(--accent)' }} />
+                            <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
+                                <Trophy size={13} style={{color: 'var(--accent)'}}/>
                                 <span>{points} cumulative pts</span>
                             </div>
                         </div>

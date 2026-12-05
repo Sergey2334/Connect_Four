@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { WinningLineOverlay } from './WinningLineOverlay.jsx';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {motion} from 'framer-motion';
+import {WinningLineOverlay} from './WinningLineOverlay.jsx';
 
 export function Board({
                           rows = 6,
@@ -57,7 +57,7 @@ export function Board({
     }, []);
 
     const boardGrid = useMemo(
-        () => grid || Array.from({ length: rows }, () => Array(cols).fill(null)),
+        () => grid || Array.from({length: rows}, () => Array(cols).fill(null)),
         [grid, rows, cols]
     );
 
@@ -109,8 +109,8 @@ export function Board({
                         paddingInline: isCompact ? '10px' : '14px',
                     }}
                 >
-                    {Array.from({ length: cols }).map((_, colIdx) => (
-                        <div key={colIdx} style={{ display: 'grid', placeItems: 'center' }}>
+                    {Array.from({length: cols}).map((_, colIdx) => (
+                        <div key={colIdx} style={{display: 'grid', placeItems: 'center'}}>
                             {showHoverPreview && hoveredCol === colIdx && landingRow !== -1 && (
                                 <motion.div
                                     layoutId="c4-floating-disc"
@@ -121,7 +121,7 @@ export function Board({
                                         backgroundColor: activeColor,
                                         boxShadow: `0 0 12px ${activeColor}`,
                                     }}
-                                    transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+                                    transition={{type: 'spring', stiffness: 450, damping: 28}}
                                 />
                             )}
                         </div>
@@ -129,7 +129,7 @@ export function Board({
                 </div>
             )}
 
-            <div style={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}>
+            <div style={{position: 'relative', display: 'inline-block', maxWidth: '100%'}}>
                 <table
                     ref={tableRef}
                     className="c4-table"
@@ -192,13 +192,13 @@ export function Board({
                                             {cell && (
                                                 <motion.div
                                                     key={`disc-${rowIndex}-${colIndex}`}
-                                                    style={{ width: '100%', height: '100%' }}
+                                                    style={{width: '100%', height: '100%'}}
                                                     initial={
                                                         isNewlyDropped
-                                                            ? { y: dropDistance, scale: 0.94 }
+                                                            ? {y: dropDistance, scale: 0.94}
                                                             : false
                                                     }
-                                                    animate={{ y: 0, scale: 1 }}
+                                                    animate={{y: 0, scale: 1}}
                                                     transition={{
                                                         type: 'spring',
                                                         stiffness: 340,
@@ -231,7 +231,7 @@ export function Board({
 
                     <tfoot>
                     <tr>
-                        {Array.from({ length: cols }).map((_, colIdx) => {
+                        {Array.from({length: cols}).map((_, colIdx) => {
                             const isHovered = showHoverPreview && hoveredCol === colIdx;
                             return (
                                 <th

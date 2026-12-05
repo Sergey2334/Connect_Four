@@ -1,4 +1,4 @@
-import { BOARD_CONSTRAINTS } from '../config/gameConfig.js';
+import {BOARD_CONSTRAINTS} from '../config/gameConfig.js';
 
 export class ConnectFourGame {
     constructor(
@@ -19,7 +19,7 @@ export class ConnectFourGame {
     }
 
     createEmptyGrid() {
-        return Array.from({ length: this.rows }, () => Array(this.cols).fill(null));
+        return Array.from({length: this.rows}, () => Array(this.cols).fill(null));
     }
 
     getCurrentPlayer() {
@@ -30,7 +30,7 @@ export class ConnectFourGame {
         return this.winner !== null || this.isDraw;
     }
 
-    updatePlayer(playerIndex, { name, color }) {
+    updatePlayer(playerIndex, {name, color}) {
         const player = this.players[playerIndex];
         if (!player) return;
 
@@ -166,19 +166,19 @@ export class ConnectFourGame {
      */
     findWinLine(row, col, color) {
         const directions = [
-            { dr: 0, dc: 1 },
-            { dr: 1, dc: 0 },
-            { dr: 1, dc: 1 },
-            { dr: 1, dc: -1 },
+            {dr: 0, dc: 1},
+            {dr: 1, dc: 0},
+            {dr: 1, dc: 1},
+            {dr: 1, dc: -1},
         ];
 
-        for (const { dr, dc } of directions) {
-            const cells = [{ row, col }];
+        for (const {dr, dc} of directions) {
+            const cells = [{row, col}];
 
             let r = row + dr;
             let c = col + dc;
             while (this.isSameColor(r, c, color)) {
-                cells.push({ row: r, col: c });
+                cells.push({row: r, col: c});
                 r += dr;
                 c += dc;
             }
@@ -186,7 +186,7 @@ export class ConnectFourGame {
             r = row - dr;
             c = col - dc;
             while (this.isSameColor(r, c, color)) {
-                cells.unshift({ row: r, col: c });
+                cells.unshift({row: r, col: c});
                 r -= dr;
                 c -= dc;
             }
@@ -223,10 +223,10 @@ export class ConnectFourGame {
             rows: this.rows,
             cols: this.cols,
             grid: this.grid.map((row) => [...row]),
-            players: this.players.map((p) => ({ ...p })),
-            currentPlayer: { ...this.getCurrentPlayer() },
-            winner: this.winner ? { ...this.winner } : null,
-            winningCells: this.winningCells.map((cell) => ({ ...cell })),
+            players: this.players.map((p) => ({...p})),
+            currentPlayer: {...this.getCurrentPlayer()},
+            winner: this.winner ? {...this.winner} : null,
+            winningCells: this.winningCells.map((cell) => ({...cell})),
             isDraw: this.isDraw,
             isGameOver: this.isGameOver(),
             statusMessage: this.statusMessage,

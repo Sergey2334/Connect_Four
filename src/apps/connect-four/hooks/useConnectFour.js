@@ -1,9 +1,9 @@
-import { useCallback, useRef, useState } from 'react';
-import { BOARD_CONSTRAINTS, PLAYER_COLORS, TIMER_CONFIG } from '../config/gameConfig.js';
-import { ConnectFourGame } from '../models/ConnectFourGame.js';
-import { StatsStorage } from '../services/StatsStorage.js';
-import { useGameConfig } from './useGameConfig.js';
-import { useGameTimers } from './useGameTimers.js';
+import {useCallback, useRef, useState} from 'react';
+import {BOARD_CONSTRAINTS, PLAYER_COLORS, TIMER_CONFIG} from '../config/gameConfig.js';
+import {ConnectFourGame} from '../models/ConnectFourGame.js';
+import {StatsStorage} from '../services/StatsStorage.js';
+import {useGameConfig} from './useGameConfig.js';
+import {useGameTimers} from './useGameTimers.js';
 
 export function useConnectFour(sound = null) {
     const [isGameRunning, setIsGameRunning] = useState(false);
@@ -19,15 +19,15 @@ export function useConnectFour(sound = null) {
             BOARD_CONSTRAINTS.DEFAULT_ROWS,
             BOARD_CONSTRAINTS.DEFAULT_COLS,
             [
-                { id: 'P1', name: 'Player 1', color: PLAYER_COLORS[0].hex, isComputer: false },
-                { id: 'P2', name: 'Player 2', color: PLAYER_COLORS[1].hex, isComputer: false },
+                {id: 'P1', name: 'Player 1', color: PLAYER_COLORS[0].hex, isComputer: false},
+                {id: 'P2', name: 'Player 2', color: PLAYER_COLORS[1].hex, isComputer: false},
             ]
         );
     }
 
     const [gameState, setGameState] = useState(() => gameRef.current.getStateSnapshot());
 
-    const { config, setConfig, buildPlayersList } = useGameConfig({
+    const {config, setConfig, buildPlayersList} = useGameConfig({
         gameRef,
         isGameRunning,
         isReplaying,
@@ -51,7 +51,7 @@ export function useConnectFour(sound = null) {
         });
     }, []);
 
-    const { startReplay, stopReplay, replayMove } = useGameTimers({
+    const {startReplay, stopReplay, replayMove} = useGameTimers({
         gameRef,
         gameState,
         isGameRunning,
@@ -157,8 +157,8 @@ export function useConnectFour(sound = null) {
         setConfig,
         gameState,
         activeLastMove,
-        timers: { isGameRunning, turnSecondsLeft, undoSecondsLeft, aiSecondsLeft, isReplaying },
+        timers: {isGameRunning, turnSecondsLeft, undoSecondsLeft, aiSecondsLeft, isReplaying},
         stats,
-        actions: { startGame, resetGame, handleColumnClick, handleUndo, startReplay, resetStats },
+        actions: {startGame, resetGame, handleColumnClick, handleUndo, startReplay, resetStats},
     };
 }

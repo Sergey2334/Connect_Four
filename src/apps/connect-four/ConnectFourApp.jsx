@@ -1,13 +1,13 @@
-import { lazy, Suspense, useState } from 'react';
-import { Film, Undo2 } from 'lucide-react';
-import { useTheme } from '../../shared/hooks/useTheme.js';
-import { useSound } from '../../shared/hooks/useSound.js';
-import { useConnectFour } from './hooks/useConnectFour.js';
+import {lazy, Suspense, useState} from 'react';
+import {Film, Undo2} from 'lucide-react';
+import {useTheme} from '../../shared/hooks/useTheme.js';
+import {useSound} from '../../shared/hooks/useSound.js';
+import {useConnectFour} from './hooks/useConnectFour.js';
 
-import { GameTitlePanel } from './components/GameTitlePanel.jsx';
-import { StatsPanel } from './components/StatsPanel.jsx';
-import { Board } from './components/Board.jsx';
-import { SettingsPanel } from './components/SettingsPanel.jsx';
+import {GameTitlePanel} from './components/GameTitlePanel.jsx';
+import {StatsPanel} from './components/StatsPanel.jsx';
+import {Board} from './components/Board.jsx';
+import {SettingsPanel} from './components/SettingsPanel.jsx';
 
 import './ConnectFour.css';
 
@@ -18,9 +18,9 @@ const ConfirmModal = lazy(() =>
 );
 
 export function ConnectFourApp() {
-    const { theme, toggleTheme } = useTheme('dark');
-    const { isSoundEnabled, toggleSound, sound } = useSound(false);
-    const { config, setConfig, gameState, activeLastMove, timers, stats, actions } =
+    const {theme, toggleTheme} = useTheme('dark');
+    const {isSoundEnabled, toggleSound, sound} = useSound(false);
+    const {config, setConfig, gameState, activeLastMove, timers, stats, actions} =
         useConnectFour(sound);
 
     const [confirmType, setConfirmType] = useState(null);
@@ -103,7 +103,7 @@ export function ConnectFourApp() {
                     />
                 </main>
 
-                <div className="ticks" />
+                <div className="ticks"/>
 
                 <footer className="c4-bottom-dock">
                     <div className="c4-messages-box">
@@ -125,7 +125,7 @@ export function ConnectFourApp() {
                                 className="counter"
                                 onClick={actions.handleUndo}
                             >
-                                <Undo2 size={15} />
+                                <Undo2 size={15}/>
                                 <span>Undo Last Move ({timers.undoSecondsLeft}s)</span>
                             </button>
                         )}
@@ -136,7 +136,7 @@ export function ConnectFourApp() {
                                 className="counter"
                                 onClick={actions.startReplay}
                             >
-                                <Film size={15} />
+                                <Film size={15}/>
                                 <span>Watch Replay ({config.replayIntervalSec}s/step)</span>
                             </button>
                         )}

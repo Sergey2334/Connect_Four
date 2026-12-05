@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import {useCallback, useEffect, useState} from 'react';
 
 const THEME_STORAGE_KEY = 'c4_theme';
 
@@ -28,5 +28,5 @@ export function useTheme(defaultTheme = 'dark') {
         setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
     }, []);
 
-    return { theme, toggleTheme };
+    return {theme, toggleTheme};
 }

@@ -11,9 +11,8 @@
     --accent-glow: rgba(124, 58, 237, 0.2);
     --social-bg: rgba(225, 218, 240, 0.85);
     --grid-dot: rgba(124, 58, 237, 0.14);
-    --shadow:
-            rgba(23, 18, 38, 0.09) 0 12px 24px -4px,
-            rgba(124, 58, 237, 0.1) 0 0 24px;
+    --shadow: rgba(23, 18, 38, 0.09) 0 12px 24px -4px,
+    rgba(124, 58, 237, 0.1) 0 0 24px;
 
     --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
     --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -43,9 +42,8 @@
     --accent-glow: rgba(189, 52, 254, 0.28);
     --social-bg: rgba(30, 30, 40, 0.72);
     --grid-dot: rgba(189, 52, 254, 0.12);
-    --shadow:
-            rgba(0, 0, 0, 0.55) 0 12px 24px -4px,
-            rgba(189, 52, 254, 0.12) 0 0 28px;
+    --shadow: rgba(0, 0, 0, 0.55) 0 12px 24px -4px,
+    rgba(189, 52, 254, 0.12) 0 0 28px;
     color-scheme: dark;
 }
 
@@ -59,9 +57,8 @@ body {
     margin: 0;
     padding: 0;
     background-color: var(--bg);
-    background-image:
-            radial-gradient(ellipse 85% 45% at 50% -8%, var(--accent-glow), transparent 70%),
-            radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-image: radial-gradient(ellipse 85% 45% at 50% -8%, var(--accent-glow), transparent 70%),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px);
     background-size: 100% 100%, 22px 22px;
     color: var(--text);
     transition: background-color 0.25s ease, color 0.25s ease;
@@ -120,10 +117,9 @@ code {
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    transition:
-            border-color 0.2s ease,
-            box-shadow 0.2s ease,
-            transform 0.12s ease;
+    transition: border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.12s ease;
 
     &:hover:not(:disabled) {
         border-color: var(--accent-border);
@@ -536,6 +532,7 @@ code {
         border-radius: 12px;
     }
 }
+
 .c4-td {
     width: var(--cell-size);
     height: var(--cell-size);
@@ -553,6 +550,7 @@ code {
         transform: scale(1.06);
     }
 }
+
 .c4-disc {
     width: 100%;
     height: 100%;
@@ -562,6 +560,7 @@ code {
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
     transition: background-color 0.2s ease;
 }
+
 /* Bottom Full-Width Dock */
 .c4-bottom-dock {
     width: 100%;
@@ -577,11 +576,13 @@ code {
         padding: 14px;
     }
 }
+
 .c4-messages-box {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
+
 .c4-dock-actions {
     display: flex;
     flex-wrap: wrap;
@@ -595,6 +596,7 @@ code {
         }
     }
 }
+
 /* Confirmation Modal */
 .c4-modal-backdrop {
     position: fixed;
@@ -606,6 +608,7 @@ code {
     padding: 16px;
     z-index: 50;
 }
+
 .c4-modal-panel {
     width: 100%;
     max-width: 440px;
@@ -618,6 +621,7 @@ code {
     text-align: left;
     overflow: hidden;
 }
+
 .c4-modal-header {
     display: flex;
     justify-content: space-between;

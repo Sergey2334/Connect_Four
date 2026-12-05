@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { AlertTriangle, X } from 'lucide-react';
+import {AnimatePresence, motion} from 'framer-motion';
+import {AlertTriangle, X} from 'lucide-react';
 
 export function ConfirmModal({
                                  isOpen,
@@ -16,9 +16,9 @@ export function ConfirmModal({
             {isOpen && (
                 <motion.div
                     className="c4-modal-backdrop"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
+                    initial={{opacity: 0}}
+                    animate={{opacity: 1}}
+                    exit={{opacity: 0}}
                     onClick={onCancel}
                 >
                     <motion.div
@@ -26,20 +26,20 @@ export function ConfirmModal({
                         aria-modal="true"
                         aria-labelledby="c4-confirm-title"
                         className="c4-modal-panel"
-                        style={{ maxWidth: '400px' }}
-                        initial={{ scale: 0.92, opacity: 0, y: 8 }}
-                        animate={{ scale: 1, opacity: 1, y: 0 }}
-                        exit={{ scale: 0.92, opacity: 0, y: 8 }}
-                        transition={{ duration: 0.18, ease: 'easeOut' }}
+                        style={{maxWidth: '400px'}}
+                        initial={{scale: 0.92, opacity: 0, y: 8}}
+                        animate={{scale: 1, opacity: 1, y: 0}}
+                        exit={{scale: 0.92, opacity: 0, y: 8}}
+                        transition={{duration: 0.18, ease: 'easeOut'}}
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="c4-modal-header">
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
                                 <AlertTriangle
                                     size={18}
-                                    style={{ color: isDanger ? '#ef4444' : 'var(--accent)' }}
+                                    style={{color: isDanger ? '#ef4444' : 'var(--accent)'}}
                                 />
-                                <h2 id="c4-confirm-title" style={{ margin: 0, fontSize: '17px' }}>
+                                <h2 id="c4-confirm-title" style={{margin: 0, fontSize: '17px'}}>
                                     {title}
                                 </h2>
                             </div>
@@ -47,15 +47,15 @@ export function ConfirmModal({
                             <button
                                 type="button"
                                 className="counter"
-                                style={{ padding: '4px 6px' }}
+                                style={{padding: '4px 6px'}}
                                 onClick={onCancel}
                                 aria-label="Close modal"
                             >
-                                <X size={15} />
+                                <X size={15}/>
                             </button>
                         </div>
 
-                        <div style={{ padding: '18px 20px', fontSize: '14px', lineHeight: 1.5 }}>
+                        <div style={{padding: '18px 20px', fontSize: '14px', lineHeight: 1.5}}>
                             <p>{message}</p>
                         </div>
 

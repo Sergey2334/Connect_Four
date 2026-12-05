@@ -1,5 +1,5 @@
-import { Volume2, VolumeX } from 'lucide-react';
-import { ThemeSwitch } from '../../../shared/ui/ThemeSwitch.jsx';
+import {Volume2, VolumeX} from 'lucide-react';
+import {ThemeSwitch} from '../../../shared/ui/ThemeSwitch.jsx';
 
 export function GameTitlePanel({
                                    theme = 'dark',
@@ -22,12 +22,12 @@ export function GameTitlePanel({
                     <button
                         type="button"
                         className="counter"
-                        style={{ padding: '6px 9px' }}
+                        style={{padding: '6px 9px'}}
                         onClick={onToggleSound}
                         aria-label={isSoundEnabled ? 'Mute sound effects' : 'Unmute sound effects'}
                         title={isSoundEnabled ? 'Mute sound effects' : 'Unmute sound effects'}
                     >
-                        {isSoundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+                        {isSoundEnabled ? <Volume2 size={16}/> : <VolumeX size={16}/>}
                     </button>
 
                     <ThemeSwitch
@@ -37,7 +37,7 @@ export function GameTitlePanel({
                 </div>
             </header>
 
-            <div className="ticks" />
+            <div className="ticks"/>
         </div>
     );
 }

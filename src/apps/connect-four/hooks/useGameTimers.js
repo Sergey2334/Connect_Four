@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { TIMER_CONFIG } from '../config/gameConfig.js';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {TIMER_CONFIG} from '../config/gameConfig.js';
 
 export function useGameTimers({
                                   gameRef,
@@ -169,7 +169,7 @@ export function useGameTimers({
 
         setGameState((prev) => ({
             ...prev,
-            grid: Array.from({ length: prev.rows }, () => Array(prev.cols).fill(null)),
+            grid: Array.from({length: prev.rows}, () => Array(prev.cols).fill(null)),
             statusMessage: `Replaying move 0 / ${history.length}...`,
         }));
 
@@ -203,5 +203,5 @@ export function useGameTimers({
         }, replayIntervalSec * 1000);
     }, [gameRef, replayIntervalSec, stopReplay, setIsReplaying, setGameState, sound, syncGame]);
 
-    return { startReplay, stopReplay, replayMove };
+    return {startReplay, stopReplay, replayMove};
 }
