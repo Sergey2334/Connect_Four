@@ -1,14 +1,16 @@
-export function PageLoader({label = 'Loading Connect Four...'}) {
+import styles from './PageLoader.module.css';
+
+export function PageLoader({ label = 'Loading Connect Four...' }) {
     return (
-        <div className="c4-loader-screen" role="status" aria-live="polite">
-            <div className="c4-loader-card">
-                <div className="c4-loader-discs" aria-hidden="true">
-                    <span style={{backgroundColor: '#ef4444'}}/>
-                    <span style={{backgroundColor: '#f59e0b'}}/>
-                    <span style={{backgroundColor: '#bd34fe'}}/>
-                    <span style={{backgroundColor: '#41d1ff'}}/>
+        <div className={styles.screen} role="status" aria-live="polite">
+            <div className={styles.card}>
+                <div className={styles.discs} aria-hidden="true">
+                    <span className={styles.disc} />
+                    <span className={styles.disc} />
+                    <span className={styles.disc} />
+                    <span className={styles.disc} />
                 </div>
-                <span className="c4-loader-text">{label}</span>
+                <span className={styles.text}>{label}</span>
             </div>
         </div>
     );

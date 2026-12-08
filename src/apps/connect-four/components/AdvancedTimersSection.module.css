@@ -1,0 +1,40 @@
+.accordionToggle {
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+.accordionLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.accordionIcon {
+    color: var(--accent);
+}
+
+.slidersList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.sliderRow {
+    display: grid;
+    grid-template-columns: 64px 1fr 40px;
+    align-items: center;
+    gap: 6px;
+}
+
+.sliderLabel {
+    font-size: 11px;
+    font-family: var(--mono);
+}
+
+.sliderValue {
+    text-align: center;
+    padding: 2px 4px;
+    font-size: 11px;
+}

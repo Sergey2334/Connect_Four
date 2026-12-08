@@ -1,12 +1,13 @@
-import {Check, RotateCcw, Square} from 'lucide-react';
-import {BOARD_CONSTRAINTS, GAME_MODE, PLAYER_COLORS} from '../config/gameConfig.js';
-import {AdvancedTimersSection} from './AdvancedTimersSection.jsx';
+import { Check, RotateCcw, Square } from 'lucide-react';
+import { BOARD_CONSTRAINTS, GAME_MODE, PLAYER_COLORS } from '../config/gameConfig.js';
+import { AdvancedTimersSection } from './AdvancedTimersSection.jsx';
+import styles from './SettingsPanel.module.css';
 
 const BOARD_THEME_COLORS = [
-    {id: 'default', label: 'Theme Default', value: 'var(--code-bg)'},
-    {id: 'classic-blue', label: 'Classic Blue', value: '#1d4ed8'},
-    {id: 'royal-purple', label: 'Royal Purple', value: '#581c87'},
-    {id: 'emerald-dark', label: 'Deep Emerald', value: '#065f46'},
+    { id: 'default', label: 'Theme Default', value: 'var(--code-bg)' },
+    { id: 'classic-blue', label: 'Classic Blue', value: '#1d4ed8' },
+    { id: 'royal-purple', label: 'Royal Purple', value: '#581c87' },
+    { id: 'emerald-dark', label: 'Deep Emerald', value: '#065f46' },
 ];
 
 export function SettingsPanel({
@@ -42,6 +43,23 @@ export function SettingsPanel({
     const isPvpSelected = mode === GAME_MODE.PVP;
     const isPveSelected = mode === GAME_MODE.PVE;
 
+    const boardSizeSliders = [
+        {
+            label: 'Rows',
+            min: BOARD_CONSTRAINTS.MIN_ROWS,
+            max: BOARD_CONSTRAINTS.MAX_ROWS,
+            val: rows,
+            fn: onChangeRows,
+        },
+        {
+            label: 'Cols',
+            min: BOARD_CONSTRAINTS.MIN_COLS,
+            max: BOARD_CONSTRAINTS.MAX_COLS,
+            val: cols,
+            fn: onChangeCols,
+        },
+    ];
+
     return (
         <aside className="c4-side-panel c4-config-panel" aria-label="Game Settings">
             <div className="c4-panel-heading">
@@ -49,12 +67,11 @@ export function SettingsPanel({
                 {onResetDefaults && (
                     <button
                         type="button"
-                        className="counter"
-                        style={{padding: '3px 8px', fontSize: '11px'}}
+                        className={`counter ${styles.defaultButton}`}
                         onClick={onResetDefaults}
                         title="Reset settings back to default"
                     >
-                        <RotateCcw size={12}/>
+                        <RotateCcw size={12} />
                         <span>Default</span>
                     </button>
                 )}
@@ -63,75 +80,39 @@ export function SettingsPanel({
             {!isGameRunning && (
                 <>
                     <div className="c4-stat-block">
-            <span className="c4-stat-label">
-              Game Mode ({isPvpSelected ? '2 Players' : 'vs. AI'})
-            </span>
-                        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px'}}>
+                        <span className="c4-stat-label">
+                            Game Mode ({isPvpSelected ? '2 Players' : 'vs. AI'})
+                        </span>
+                        <div className={styles.modeGrid}>
                             <button
                                 type="button"
                                 aria-pressed={isPvpSelected}
-                                className={`c4-toggle-pill ${isPvpSelected ? 'is-on' : ''}`}
-                                style={
-                                    isPvpSelected
-                                        ? {
-                                            border: '2px solid var(--accent)',
-                                            boxShadow: '0 0 12px var(--accent-glow)',
-                                            fontWeight: 700
-                                        }
-                                        : undefined
-                                }
+                                className={`c4-toggle-pill ${styles.modePill} ${isPvpSelected ? 'is-on' : ''}`.trim()}
                                 onClick={() => onChangeMode && onChangeMode(GAME_MODE.PVP)}
                             >
                                 <span>2 Players</span>
-                                {isPvpSelected && <Check size={14}/>}
+                                {isPvpSelected && <Check size={14} />}
                             </button>
 
                             <button
                                 type="button"
                                 aria-pressed={isPveSelected}
-                                className={`c4-toggle-pill ${isPveSelected ? 'is-on' : ''}`}
-                                style={
-                                    isPveSelected
-                                        ? {
-                                            border: '2px solid var(--accent)',
-                                            boxShadow: '0 0 12px var(--accent-glow)',
-                                            fontWeight: 700
-                                        }
-                                        : undefined
-                                }
+                                className={`c4-toggle-pill ${styles.modePill} ${isPveSelected ? 'is-on' : ''}`.trim()}
                                 onClick={() => onChangeMode && onChangeMode(GAME_MODE.PVE)}
                             >
                                 <span>vs. AI</span>
-                                {isPveSelected && <Check size={14}/>}
+                                {isPveSelected && <Check size={14} />}
                             </button>
                         </div>
                     </div>
 
                     <div className="c4-stat-block">
-                        <span className="c4-stat-label">Board Size ({rows} × {cols})</span>
-                        {[
-                            {
-                                label: 'Rows',
-                                min: BOARD_CONSTRAINTS.MIN_ROWS,
-                                max: BOARD_CONSTRAINTS.MAX_ROWS,
-                                val: rows,
-                                fn: onChangeRows
-                            },
-                            {
-                                label: 'Cols',
-                                min: BOARD_CONSTRAINTS.MIN_COLS,
-                                max: BOARD_CONSTRAINTS.MAX_COLS,
-                                val: cols,
-                                fn: onChangeCols
-                            },
-                        ].map((s) => (
-                            <div key={s.label} style={{
-                                display: 'grid',
-                                gridTemplateColumns: '52px 1fr 36px',
-                                alignItems: 'center',
-                                gap: '8px'
-                            }}>
-                                <span style={{fontSize: '12px', fontFamily: 'var(--mono)'}}>{s.label}</span>
+                        <span className="c4-stat-label">
+                            Board Size ({rows} × {cols})
+                        </span>
+                        {boardSizeSliders.map((s) => (
+                            <div key={s.label} className={styles.sliderRow}>
+                                <span className={styles.sliderLabel}>{s.label}</span>
                                 <input
                                     type="range"
                                     className="c4-range"
@@ -140,7 +121,7 @@ export function SettingsPanel({
                                     value={s.val}
                                     onChange={(e) => s.fn && s.fn(Number(e.target.value))}
                                 />
-                                <code style={{textAlign: 'center', padding: '2px 6px', fontSize: '12px'}}>{s.val}</code>
+                                <code className={styles.sliderValue}>{s.val}</code>
                             </div>
                         ))}
                     </div>
@@ -163,17 +144,17 @@ export function SettingsPanel({
                             key={c.id}
                             type="button"
                             disabled={c.hex === p2Color}
-                            className={`c4-swatch ${p1Color === c.hex ? 'is-selected' : ''}`}
-                            style={{backgroundColor: c.hex}}
+                            className={`c4-swatch ${styles.swatch} ${p1Color === c.hex ? 'is-selected' : ''}`.trim()}
+                            style={{ '--swatch-color': c.hex }}
                             title={c.label}
                             onClick={() => onChangeP1Color && onChangeP1Color(c.hex)}
                         />
                     ))}
                 </div>
 
-                <span className="c4-stat-label" style={{marginTop: '6px'}}>
-          {isPveSelected ? 'Computer (AI) Color' : 'Player 2 Name & Color'}
-        </span>
+                <span className={`c4-stat-label ${styles.player2Label}`}>
+                    {isPveSelected ? 'Computer (AI) Color' : 'Player 2 Name & Color'}
+                </span>
                 {isPvpSelected && (
                     <input
                         type="text"
@@ -190,8 +171,8 @@ export function SettingsPanel({
                             key={c.id}
                             type="button"
                             disabled={c.hex === p1Color}
-                            className={`c4-swatch ${p2Color === c.hex ? 'is-selected' : ''}`}
-                            style={{backgroundColor: c.hex}}
+                            className={`c4-swatch ${styles.swatch} ${p2Color === c.hex ? 'is-selected' : ''}`.trim()}
+                            style={{ '--swatch-color': c.hex }}
                             title={c.label}
                             onClick={() => onChangeP2Color && onChangeP2Color(c.hex)}
                         />
@@ -206,8 +187,8 @@ export function SettingsPanel({
                         <button
                             key={b.id}
                             type="button"
-                            className={`c4-swatch ${boardColor === b.value ? 'is-selected' : ''}`}
-                            style={{backgroundColor: b.id === 'default' ? '#2e303a' : b.value}}
+                            className={`c4-swatch ${styles.swatch} ${boardColor === b.value ? 'is-selected' : ''}`.trim()}
+                            style={{ '--swatch-color': b.id === 'default' ? '#2e303a' : b.value }}
                             title={b.label}
                             onClick={() => onChangeBoardColor && onChangeBoardColor(b.value)}
                         />
@@ -227,32 +208,31 @@ export function SettingsPanel({
             />
 
             {!isGameRunning ? (
-                <button type="button" className="counter" style={{justifyContent: 'center', width: '100%'}}
-                        onClick={onStartGame}>
+                <button
+                    type="button"
+                    className={`counter ${styles.fullWidthButton}`}
+                    onClick={onStartGame}
+                >
                     Start Game
                 </button>
             ) : (
-                <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
-                    <button type="button" className="counter" style={{justifyContent: 'center', width: '100%'}}
-                            onClick={onStartGame}>
-                        <RotateCcw size={14}/>
+                <div className={styles.actionStack}>
+                    <button
+                        type="button"
+                        className={`counter ${styles.fullWidthButton}`}
+                        onClick={onStartGame}
+                    >
+                        <RotateCcw size={14} />
                         <span>Restart Match</span>
                     </button>
 
                     {onResetGame && (
                         <button
                             type="button"
-                            className="counter"
-                            style={{
-                                justifyContent: 'center',
-                                width: '100%',
-                                color: '#ef4444',
-                                background: 'rgba(239, 68, 68, 0.12)',
-                                borderColor: 'rgba(239, 68, 68, 0.35)',
-                            }}
+                            className={`counter ${styles.fullWidthButton} ${styles.dangerButton}`}
                             onClick={onResetGame}
                         >
-                            <Square size={14}/>
+                            <Square size={14} />
                             <span>Reset Game</span>
                         </button>
                     )}

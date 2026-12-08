@@ -1,5 +1,6 @@
-import {useEffect, useState} from 'react';
-import {motion} from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import styles from './WinningLineOverlay.module.css';
 
 export function WinningLineOverlay({
                                        tableRef,
@@ -34,21 +35,20 @@ export function WinningLineOverlay({
             x2: lastRect.left - tableRect.left + lastRect.width / 2,
             y2: lastRect.top - tableRect.top + lastRect.height / 2,
         });
-    }, [isVisible, winningCells, tableRef]);
+    }, [isVisible, winningCells, tableRef, cellSize]);
 
     if (!coords) return null;
+
+    const svgVars = {
+        '--winner-color': winnerColor,
+        '--aura-blur': `${Math.round(cellSize * 0.18)}px`,
+    };
 
     return (
         <svg
             aria-hidden="true"
-            style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                pointerEvents: 'none',
-                overflow: 'visible',
-            }}
+            className={styles.overlay}
+            style={svgVars}
         >
             {/* Soft Wide Colored Aura */}
             <motion.line
@@ -60,10 +60,10 @@ export function WinningLineOverlay({
                 strokeWidth={Math.round(cellSize * 0.52)}
                 strokeLinecap="round"
                 opacity={0.28}
-                style={{filter: `blur(${Math.round(cellSize * 0.18)}px)`}}
-                initial={{pathLength: 0}}
-                animate={{pathLength: 1}}
-                transition={{delay: 0.22, duration: 0.45, ease: 'easeOut'}}
+                className={styles.auraLine}
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ delay: 0.22, duration: 0.45, ease: 'easeOut' }}
             />
 
             {/* Sleek Translucent Energy Thread */}
@@ -77,16 +77,16 @@ export function WinningLineOverlay({
                 strokeLinecap="round"
                 strokeDasharray="6 6"
                 opacity={0.85}
-                style={{filter: `drop-shadow(0 0 6px ${winnerColor})`}}
-                initial={{pathLength: 0}}
-                animate={{pathLength: 1}}
-                transition={{delay: 0.22, duration: 0.45, ease: 'easeOut'}}
+                className={styles.energyThread}
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ delay: 0.22, duration: 0.45, ease: 'easeOut' }}
             />
 
             {/* Glowing Endpoint Dots */}
             {[
-                {x: coords.x1, y: coords.y1},
-                {x: coords.x2, y: coords.y2},
+                { x: coords.x1, y: coords.y1 },
+                { x: coords.x2, y: coords.y2 },
             ].map((pt, idx) => (
                 <motion.circle
                     key={idx}
@@ -94,10 +94,10 @@ export function WinningLineOverlay({
                     cy={pt.y}
                     r={Math.max(4, Math.round(cellSize * 0.11))}
                     fill="#ffffff"
-                    style={{filter: `drop-shadow(0 0 8px ${winnerColor})`}}
-                    initial={{scale: 0, opacity: 0}}
-                    animate={{scale: 1, opacity: 0.95}}
-                    transition={{delay: 0.25 + idx * 0.2, duration: 0.25}}
+                    className={styles.endpointDot}
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 0.95 }}
+                    transition={{ delay: 0.25 + idx * 0.2, duration: 0.25 }}
                 />
             ))}
         </svg>

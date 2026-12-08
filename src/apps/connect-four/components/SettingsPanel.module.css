@@ -1,0 +1,64 @@
+.defaultButton {
+    padding: 3px 8px;
+    font-size: 11px;
+}
+
+.modeGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.modePill[aria-pressed='true'] {
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+    font-weight: 700;
+}
+
+.sliderRow {
+    display: grid;
+    grid-template-columns: 52px 1fr 36px;
+    align-items: center;
+    gap: 8px;
+}
+
+.sliderLabel {
+    font-size: 12px;
+    font-family: var(--mono);
+}
+
+.sliderValue {
+    text-align: center;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+.player2Label {
+    margin-top: 6px;
+}
+
+.swatch {
+    background-color: var(--swatch-color);
+}
+
+.actionStack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fullWidthButton {
+    justify-content: center;
+    width: 100%;
+}
+
+.dangerButton {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+.dangerButton:hover {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(239, 68, 68, 0.55);
+}

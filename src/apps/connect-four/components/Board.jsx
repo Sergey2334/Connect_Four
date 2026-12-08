@@ -1,6 +1,7 @@
-import {useEffect, useMemo, useRef, useState} from 'react';
-import {motion} from 'framer-motion';
-import {WinningLineOverlay} from './WinningLineOverlay.jsx';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { WinningLineOverlay } from './WinningLineOverlay.jsx';
+import styles from './Board.module.css';
 
 export function Board({
                           rows = 6,
@@ -57,7 +58,7 @@ export function Board({
     }, []);
 
     const boardGrid = useMemo(
-        () => grid || Array.from({length: rows}, () => Array(cols).fill(null)),
+        () => grid || Array.from({ length: rows }, () => Array(cols).fill(null)),
         [grid, rows, cols]
     );
 
@@ -96,32 +97,26 @@ export function Board({
     const showHoverPreview = canPlay && hasFinePointer;
     const landingRow = showHoverPreview ? getLandingRow(hoveredCol) : -1;
 
+    const boardVars = {
+        '--cols': cols,
+        '--cell-size': `${cellSize}px`,
+        '--gap': `${gap}px`,
+        '--board-color': boardColor,
+        '--active-color': activeColor,
+    };
+
     return (
-        <section ref={arenaRef} className="c4-board-arena">
+        <section ref={arenaRef} className="c4-board-arena" style={boardVars}>
             {/* Top Floating Preview Disc (Desktop Mouse Only) */}
             {hasFinePointer && (
-                <div
-                    style={{
-                        display: 'grid',
-                        gridTemplateColumns: `repeat(${cols}, ${cellSize}px)`,
-                        gap: `${gap}px`,
-                        height: `${Math.round(cellSize * 0.72)}px`,
-                        paddingInline: isCompact ? '10px' : '14px',
-                    }}
-                >
-                    {Array.from({length: cols}).map((_, colIdx) => (
-                        <div key={colIdx} style={{display: 'grid', placeItems: 'center'}}>
+                <div className={styles.previewTrack} data-compact={isCompact}>
+                    {Array.from({ length: cols }).map((_, colIdx) => (
+                        <div key={colIdx} className={styles.previewSlot}>
                             {showHoverPreview && hoveredCol === colIdx && landingRow !== -1 && (
                                 <motion.div
                                     layoutId="c4-floating-disc"
-                                    style={{
-                                        width: `${Math.round(cellSize * 0.68)}px`,
-                                        height: `${Math.round(cellSize * 0.68)}px`,
-                                        borderRadius: '50%',
-                                        backgroundColor: activeColor,
-                                        boxShadow: `0 0 12px ${activeColor}`,
-                                    }}
-                                    transition={{type: 'spring', stiffness: 450, damping: 28}}
+                                    className={styles.floatingDisc}
+                                    transition={{ type: 'spring', stiffness: 450, damping: 28 }}
                                 />
                             )}
                         </div>
@@ -129,15 +124,10 @@ export function Board({
                 </div>
             )}
 
-            <div style={{position: 'relative', display: 'inline-block', maxWidth: '100%'}}>
+            <div className={styles.boardFrame}>
                 <table
                     ref={tableRef}
-                    className="c4-table"
-                    style={{
-                        backgroundColor: boardColor,
-                        '--cell-size': `${cellSize}px`,
-                        borderSpacing: `${gap}px`,
-                    }}
+                    className={`c4-table ${styles.table}`}
                     onMouseLeave={() => setHoveredCol(null)}
                 >
                     <tbody>
@@ -168,37 +158,21 @@ export function Board({
                                         }}
                                         onClick={() => onColumnClick && onColumnClick(colIndex)}
                                     >
-                                        <div
-                                            className="c4-disc"
-                                            style={{
-                                                backgroundColor: 'var(--bg)',
-                                                position: 'relative',
-                                                overflow: 'visible',
-                                            }}
-                                        >
+                                        <div className={`c4-disc ${styles.slot}`}>
                                             {isTargetLanding && (
-                                                <div
-                                                    style={{
-                                                        position: 'absolute',
-                                                        inset: 0,
-                                                        borderRadius: '50%',
-                                                        backgroundColor: activeColor,
-                                                        opacity: 0.28,
-                                                        border: `2px dashed ${activeColor}`,
-                                                    }}
-                                                />
+                                                <div className={styles.landingGhost} />
                                             )}
 
                                             {cell && (
                                                 <motion.div
                                                     key={`disc-${rowIndex}-${colIndex}`}
-                                                    style={{width: '100%', height: '100%'}}
+                                                    className={styles.discMotion}
                                                     initial={
                                                         isNewlyDropped
-                                                            ? {y: dropDistance, scale: 0.94}
+                                                            ? { y: dropDistance, scale: 0.94 }
                                                             : false
                                                     }
-                                                    animate={{y: 0, scale: 1}}
+                                                    animate={{ y: 0, scale: 1 }}
                                                     transition={{
                                                         type: 'spring',
                                                         stiffness: 340,
@@ -207,17 +181,10 @@ export function Board({
                                                     }}
                                                 >
                                                     <div
-                                                        style={{
-                                                            width: '100%',
-                                                            height: '100%',
-                                                            borderRadius: '50%',
-                                                            backgroundColor: cell,
-                                                            opacity: hasWinnerHighlight && !isWinningDisc ? 0.35 : 1,
-                                                            boxShadow: isWinningDisc
-                                                                ? `0 0 0 2.5px #ffffff, 0 0 18px ${cell}, 0 0 32px ${cell}`
-                                                                : 'inset 0 -3px 6px rgba(0, 0, 0, 0.32)',
-                                                            transition: 'opacity 0.35s ease, box-shadow 0.35s ease',
-                                                        }}
+                                                        className={styles.disc}
+                                                        style={{ '--disc-color': cell }}
+                                                        data-dimmed={hasWinnerHighlight && !isWinningDisc}
+                                                        data-winning={isWinningDisc}
                                                     />
                                                 </motion.div>
                                             )}
@@ -231,21 +198,14 @@ export function Board({
 
                     <tfoot>
                     <tr>
-                        {Array.from({length: cols}).map((_, colIdx) => {
+                        {Array.from({ length: cols }).map((_, colIdx) => {
                             const isHovered = showHoverPreview && hoveredCol === colIdx;
                             return (
                                 <th
                                     key={colIdx}
-                                    style={{
-                                        paddingTop: '4px',
-                                        fontFamily: 'var(--mono)',
-                                        fontSize: isCompact ? '10px' : '12px',
-                                        fontWeight: isHovered ? 800 : 600,
-                                        color: isHovered ? 'var(--accent)' : 'var(--text)',
-                                        textAlign: 'center',
-                                        userSelect: 'none',
-                                        transition: 'color 0.15s ease',
-                                    }}
+                                    className={styles.colHeader}
+                                    data-compact={isCompact}
+                                    data-hovered={isHovered}
                                 >
                                     {colIdx + 1}
                                 </th>
