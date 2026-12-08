@@ -1,7 +1,10 @@
-import { useState } from 'react';
-import { ChevronDown, ChevronUp, Sliders } from 'lucide-react';
-import { TIMER_CONFIG } from '../config/gameConfig.js';
+import {useState} from 'react';
+import {ChevronDown, ChevronUp, Sliders} from 'lucide-react';
+import {TIMER_CONFIG} from '../config/gameConfig.js';
 import styles from './AdvancedTimersSection.module.css';
+
+const UNLIMITED_TURN_TICK = 31;
+const UNLIMITED_UNDO_TICK = 16;
 
 export function AdvancedTimersSection({
                                           turnLimitSec = TIMER_CONFIG.TURN_LIMIT_SEC,
@@ -16,10 +19,40 @@ export function AdvancedTimersSection({
     const [isOpen, setIsOpen] = useState(false);
 
     const timerSliders = [
-        { label: 'Turn', min: 3, max: 30, value: turnLimitSec, onChange: onChangeTurnLimitSec },
-        { label: 'Undo', min: 1, max: 15, value: undoWindowSec, onChange: onChangeUndoWindowSec },
-        { label: 'AI Delay', min: 1, max: 10, value: aiThinkSec, onChange: onChangeAiThinkSec },
-        { label: 'Replay', min: 1, max: 5, value: replayIntervalSec, onChange: onChangeReplayIntervalSec },
+        {
+            label: 'Turn',
+            min: 3,
+            max: UNLIMITED_TURN_TICK,
+            value: turnLimitSec === 0 ? UNLIMITED_TURN_TICK : turnLimitSec,
+            displayValue: turnLimitSec === 0 ? '∞' : `${turnLimitSec}s`,
+            onChange: (raw) =>
+                onChangeTurnLimitSec?.(raw === UNLIMITED_TURN_TICK ? 0 : raw),
+        },
+        {
+            label: 'Undo',
+            min: 1,
+            max: UNLIMITED_UNDO_TICK,
+            value: undoWindowSec === 0 ? UNLIMITED_UNDO_TICK : undoWindowSec,
+            displayValue: undoWindowSec === 0 ? '∞' : `${undoWindowSec}s`,
+            onChange: (raw) =>
+                onChangeUndoWindowSec?.(raw === UNLIMITED_UNDO_TICK ? 0 : raw),
+        },
+        {
+            label: 'AI Delay',
+            min: 1,
+            max: 10,
+            value: aiThinkSec,
+            displayValue: `${aiThinkSec}s`,
+            onChange: onChangeAiThinkSec,
+        },
+        {
+            label: 'Replay',
+            min: 1,
+            max: 5,
+            value: replayIntervalSec,
+            displayValue: `${replayIntervalSec}s`,
+            onChange: onChangeReplayIntervalSec,
+        },
     ];
 
     return (
@@ -51,7 +84,7 @@ export function AdvancedTimersSection({
                                 onChange={(e) => slider.onChange && slider.onChange(Number(e.target.value))}
                             />
                             <code className={styles.sliderValue}>
-                                {slider.value}s
+                                {slider.displayValue}
                             </code>
                         </div>
                     ))}

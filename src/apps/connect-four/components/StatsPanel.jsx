@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Award, Bot, Clock, RotateCcw, Trophy } from 'lucide-react';
+import { Award, Bot, Clock, Flame, Handshake, RotateCcw, Trophy } from 'lucide-react';
 import { TIMER_CONFIG } from '../config/gameConfig.js';
 import styles from './StatsPanel.module.css';
 
@@ -18,13 +18,17 @@ export function StatsPanel({
     const p2 = players[1];
     const isP2Turn = currentPlayer.id === p2?.id;
 
-    const activeRemaining =
-        aiSecondsLeft > 0
-            ? Math.min(aiSecondsLeft, aiThinkSec)
+    const isAiThinking = currentPlayer.isComputer && aiSecondsLeft > 0;
+    const isUnlimitedTurn = !isAiThinking && turnLimitSec === 0;
+
+    const activeRemaining = isAiThinking
+        ? Math.min(aiSecondsLeft, aiThinkSec)
+        : isUnlimitedTurn
+            ? Infinity
             : Math.min(turnSecondsLeft, turnLimitSec);
 
-    const activeTotal = aiSecondsLeft > 0 ? aiThinkSec : turnLimitSec;
-    const isUrgent = activeRemaining <= 3;
+    const activeTotal = isAiThinking ? aiThinkSec : turnLimitSec;
+    const isUrgent = !isUnlimitedTurn && activeRemaining <= 3;
 
     return (
         <aside className="c4-side-panel c4-stats-panel" aria-label="Game Statistics">
@@ -68,17 +72,20 @@ export function StatsPanel({
                     <div className={styles.timerBadge} data-urgent={isUrgent}>
                         <Clock size={13} />
                         <span>
-                            {activeRemaining}s / {activeTotal}s
+                            {isUnlimitedTurn ? '∞' : `${activeRemaining}s / ${activeTotal}s`}
                         </span>
                     </div>
                 )}
             </div>
 
-            {/* Player 1 & Player 2 Cards (Includes Wins + Cumulative Token Points) */}
+            {/* Player 1 & Player 2 Cards (Includes Wins, Streak & Cumulative Token Points) */}
             {players.map((player, idx) => {
                 const isCurrent = isGameRunning && player.id === currentPlayer.id;
                 const points = idx === 0 ? stats.p1Points : stats.p2Points;
                 const playerWins = idx === 0 ? stats.wins : stats.losses;
+                const currentStreak = idx === 0 ? (stats.p1Streak || 0) : (stats.p2Streak || 0);
+                const bestStreak = idx === 0 ? (stats.p1BestStreak || 0) : (stats.p2BestStreak || 0);
+                const isOnFire = currentStreak >= 2;
 
                 return (
                     <div
@@ -104,10 +111,27 @@ export function StatsPanel({
                                 <Trophy size={13} className={styles.pointsIcon} />
                                 <span>{points} cumulative pts</span>
                             </div>
+
+                            <div className={styles.streakBadge} data-hot={isOnFire}>
+                                <Flame size={13} className={styles.streakIcon} />
+                                <span>
+                                    {currentStreak} streak • best {bestStreak}
+                                </span>
+                            </div>
                         </div>
                     </div>
                 );
             })}
+
+            {/* Match Draws Summary Card */}
+            <div className={`c4-stat-block ${styles.drawsCard}`}>
+                <div className={styles.metricRow}>
+                    <Handshake size={14} className={styles.drawsIcon} />
+                    <span className={styles.drawsText}>
+                        {stats.draws} {stats.draws === 1 ? 'draw' : 'draws'}
+                    </span>
+                </div>
+            </div>
         </aside>
     );
 }

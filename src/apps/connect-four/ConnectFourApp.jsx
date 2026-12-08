@@ -2,6 +2,7 @@ import {lazy, Suspense, useState} from 'react';
 import {Film, Undo2} from 'lucide-react';
 import {useTheme} from '../../shared/hooks/useTheme.js';
 import {useSound} from '../../shared/hooks/useSound.js';
+import {useUwuMode} from '../../shared/hooks/useUwuMode.js';
 import {useConnectFour} from './hooks/useConnectFour.js';
 
 import {GameTitlePanel} from './components/GameTitlePanel.jsx';
@@ -17,9 +18,18 @@ const ConfirmModal = lazy(() =>
     }))
 );
 
+function uwuify(text) {
+    return `${text
+        .replace(/r|l/g, 'w')
+        .replace(/R|L/g, 'W')
+        .replace(/n([aeiou])/g, 'ny$1')
+        .replace(/N([aeiou])/g, 'Ny$1')} UwU ✨`;
+}
+
 export function ConnectFourApp() {
     const {theme, toggleTheme} = useTheme('dark');
     const {isSoundEnabled, toggleSound, sound} = useSound(false);
+    const {isUwu, toggleUwu} = useUwuMode();
     const {config, setConfig, gameState, activeLastMove, timers, stats, actions} =
         useConnectFour(sound);
 
@@ -34,6 +44,22 @@ export function ConnectFourApp() {
         setConfirmType(null);
     };
 
+    const isUnlimitedUndo = config.undoWindowSec === 0;
+    const canShowUndo =
+        timers.isGameRunning &&
+        !timers.isReplaying &&
+        !gameState.isGameOver &&
+        gameState.moveHistory.length > 0 &&
+        (isUnlimitedUndo || timers.undoSecondsLeft > 0);
+
+    const baseMessage =
+        gameState.statusMessage ||
+        (timers.aiSecondsLeft > 0
+            ? `Computer (AI) is thinking... (${timers.aiSecondsLeft}s)`
+            : timers.isGameRunning
+                ? `${gameState.currentPlayer.name}'s turn — click any column to drop.`
+                : 'Click any column or press Start Game to begin!');
+
     return (
         <div className="c4-cockpit-page">
             <div className="c4-cockpit-shell">
@@ -42,6 +68,8 @@ export function ConnectFourApp() {
                     onToggleTheme={toggleTheme}
                     isSoundEnabled={isSoundEnabled}
                     onToggleSound={toggleSound}
+                    isUwu={isUwu}
+                    onToggleUwu={toggleUwu}
                 />
 
                 <main className="c4-cockpit-main">
@@ -109,24 +137,21 @@ export function ConnectFourApp() {
                     <div className="c4-messages-box">
                         <span className="c4-stat-label">Game Messages</span>
                         <p className="c4-stat-value">
-                            {gameState.statusMessage ||
-                                (timers.aiSecondsLeft > 0
-                                    ? `Computer (AI) is thinking... (${timers.aiSecondsLeft}s)`
-                                    : timers.isGameRunning
-                                        ? `${gameState.currentPlayer.name}'s turn — click any column to drop.`
-                                        : 'Click any column or press Start Game to begin!')}
+                            {isUwu ? uwuify(baseMessage) : baseMessage}
                         </p>
                     </div>
 
                     <div className="c4-dock-actions">
-                        {timers.undoSecondsLeft > 0 && (
+                        {canShowUndo && (
                             <button
                                 type="button"
                                 className="counter"
                                 onClick={actions.handleUndo}
                             >
                                 <Undo2 size={15}/>
-                                <span>Undo Last Move ({timers.undoSecondsLeft}s)</span>
+                                <span>
+                                    Undo Last Move ({isUnlimitedUndo ? '∞' : `${timers.undoSecondsLeft}s`})
+                                </span>
                             </button>
                         )}
 

@@ -11,6 +11,7 @@ export function useGameConfig({gameRef, isGameRunning, isReplaying, setGameState
     const [rows, setRowsState] = useState(BOARD_CONSTRAINTS.DEFAULT_ROWS);
     const [cols, setColsState] = useState(BOARD_CONSTRAINTS.DEFAULT_COLS);
     const [mode, setModeState] = useState(GAME_MODE.PVP);
+    const [aiDifficulty, setAiDifficulty] = useState('hard');
     const [p1Name, setP1Name] = useState('Player 1');
     const [p2Name, setP2Name] = useState('Player 2');
     const [p1Color, setP1Color] = useState(PLAYER_COLORS[0].hex);
@@ -132,9 +133,11 @@ export function useGameConfig({gameRef, isGameRunning, isReplaying, setGameState
         const dCols = BOARD_CONSTRAINTS.DEFAULT_COLS;
         const dP1Color = PLAYER_COLORS[0].hex;
         const dP2Color = PLAYER_COLORS[1].hex;
-        const prevP1 = gameRef.current.players[0]?.color;
-        const prevP2 = gameRef.current.players[1]?.color;
 
+        setRowsState(dRows);
+        setColsState(dCols);
+        setModeState(GAME_MODE.PVP);
+        setAiDifficulty('hard');
         setP1Name('Player 1');
         setP2Name('Player 2');
         setP1Color(dP1Color);
@@ -145,37 +148,20 @@ export function useGameConfig({gameRef, isGameRunning, isReplaying, setGameState
         setAiThinkSec(TIMER_CONFIG.AI_THINK_SEC);
         setReplayIntervalSec(TIMER_CONFIG.REPLAY_INTERVAL_SEC);
 
-        gameRef.current.updatePlayer(0, {name: 'Player 1', color: dP1Color});
-        gameRef.current.updatePlayer(1, {
-            name: mode === GAME_MODE.PVE ? 'Computer (AI)' : 'Player 2',
-            color: dP2Color,
-        });
-
-        if (isReplaying) {
-            if (prevP1 && prevP1 !== dP1Color) recolorReplayGrid(prevP1, dP1Color);
-            if (prevP2 && prevP2 !== dP2Color) recolorReplayGrid(prevP2, dP2Color);
-            return;
-        }
-
-        if (!isGameRunning && gameRef.current.moveHistory.length === 0) {
-            setRowsState(dRows);
-            setColsState(dCols);
-            setModeState(GAME_MODE.PVP);
-            gameRef.current = new ConnectFourGame(dRows, dCols, [
-                {id: 'P1', name: 'Player 1', color: dP1Color, isComputer: false},
-                {id: 'P2', name: 'Player 2', color: dP2Color, isComputer: false},
-            ]);
-        }
+        gameRef.current = new ConnectFourGame(dRows, dCols, [
+            {id: 'P1', name: 'Player 1', color: dP1Color, isComputer: false},
+            {id: 'P2', name: 'Player 2', color: dP2Color, isComputer: false},
+        ]);
         setGameState(gameRef.current.getStateSnapshot());
-    }, [gameRef, isGameRunning, isReplaying, mode, recolorReplayGrid, setGameState]);
+    }, [gameRef, setGameState]);
 
     return {
         config: {
-            rows, cols, mode, p1Name, p2Name, p1Color, p2Color, boardColor,
+            rows, cols, mode, aiDifficulty, p1Name, p2Name, p1Color, p2Color, boardColor,
             turnLimitSec, undoWindowSec, aiThinkSec, replayIntervalSec,
         },
         setConfig: {
-            setRows, setCols, setMode,
+            setRows, setCols, setMode, setAiDifficulty,
             setP1Name: updateP1Name, setP2Name: updateP2Name,
             setP1Color: updateP1Color, setP2Color: updateP2Color,
             setBoardColor, setTurnLimitSec, setUndoWindowSec,

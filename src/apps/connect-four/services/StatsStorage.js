@@ -6,6 +6,10 @@ const DEFAULT_STATS = {
     wins: 0,
     losses: 0,
     draws: 0,
+    p1Streak: 0,
+    p1BestStreak: 0,
+    p2Streak: 0,
+    p2BestStreak: 0,
 };
 
 export class StatsStorage {

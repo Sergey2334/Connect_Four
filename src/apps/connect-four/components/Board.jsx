@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import {color, mixColor, motion} from 'framer-motion';
 import { WinningLineOverlay } from './WinningLineOverlay.jsx';
 import styles from './Board.module.css';
 
@@ -207,7 +207,7 @@ export function Board({
                                     data-compact={isCompact}
                                     data-hovered={isHovered}
                                 >
-                                    {colIdx + 1}
+                                    <span>{colIdx + 1}</span>
                                 </th>
                             );
                         })}

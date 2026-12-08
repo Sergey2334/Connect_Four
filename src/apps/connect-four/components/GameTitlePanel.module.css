@@ -1,3 +1,143 @@
+.headerWrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--social-bg);
+    background-image: linear-gradient(
+            180deg,
+            var(--accent-bg) 0%,
+            transparent 100%
+    );
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+:global(:root[data-theme='light']) .headerWrapper {
+    background-color: #e4def5;
+    background-image:
+            radial-gradient(ellipse 65% 120% at 50% 0%, rgba(109, 40, 217, 0.16), transparent 72%),
+            linear-gradient(
+                    90deg,
+                    rgba(109, 40, 217, 0.11) 0%,
+                    rgba(232, 226, 248, 0.92) 50%,
+                    rgba(2, 132, 199, 0.11) 100%
+            );
+}
+
+.titlePanel {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 120px;
+
+    @media (max-width: 640px) {
+        justify-content: space-between;
+        padding: 10px 14px;
+    }
+}
+
+/* Slightly tighter vertical padding in UwU mode so the bigger mascot fits without bloating the bar */
+:global(:root[data-uwu='true']) .titlePanel {
+    padding-block: 11px;
+
+    @media (max-width: 640px) {
+        padding-block: 7px;
+    }
+}
+
+.titleCenter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.uwuBrandRow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: default;
+    user-select: none;
+
+    @media (max-width: 640px) {
+        gap: 8px;
+    }
+}
+
+@keyframes uwu-float {
+    0%, 100% {
+        transform: translateY(0px) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-2.5px) rotate(2deg);
+    }
+}
+
+.uwuLogoWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 12px rgba(244, 114, 182, 0.55));
+    animation: uwu-float 2.6s ease-in-out infinite;
+}
+
+.uwuLogo {
+    width: 64px;
+    height: 54px;
+    display: block;
+
+    @media (max-width: 640px) {
+        width: 46px;
+        height: 38px;
+    }
+}
+
+.titleActions {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    @media (max-width: 640px) {
+        position: static;
+        transform: none;
+        gap: 6px;
+    }
+}
+
+.mainTitle {
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    color: var(--text-h);
+    text-align: center;
+}
+
+.titleAccent {
+    background: linear-gradient(120deg, var(--accent) 15%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    cursor: default;
+    user-select: none;
+}
+
+.uwuAccent {
+    background: linear-gradient(120deg, #ec4899 10%, #a855f7 55%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
 .soundButton {
     padding: 6px 9px;
+}
+
+:global(:root[data-theme='light']) .soundButton {
+    background-color: rgba(255, 255, 255, 0.72);
+    border-color: rgba(109, 40, 217, 0.25);
 }

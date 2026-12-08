@@ -1,12 +1,15 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {TIMER_CONFIG} from '../config/gameConfig.js';
+import {ConnectFourAI} from '../models/ConnectFourAI.js';
 
 export function useGameTimers({
                                   gameRef,
                                   gameState,
                                   isGameRunning,
                                   isReplaying,
+                                  aiDifficulty = 'hard',
                                   turnLimitSec = TIMER_CONFIG.TURN_LIMIT_SEC,
+                                  undoWindowSec = TIMER_CONFIG.UNDO_WINDOW_SEC,
                                   aiThinkSec = TIMER_CONFIG.AI_THINK_SEC,
                                   replayIntervalSec = TIMER_CONFIG.REPLAY_INTERVAL_SEC,
                                   turnSecondsLeft,
@@ -36,19 +39,21 @@ export function useGameTimers({
 
     useEffect(() => () => stopReplay(), [stopReplay]);
 
-    // 1. Non-blocking Undo Window Countdown
+    // 1. Non-blocking Undo Window Countdown (Skipped when undoWindowSec === 0 / Unlimited)
     useEffect(() => {
-        if (!isGameRunning || undoSecondsLeft <= 0) return undefined;
+        if (!isGameRunning || undoWindowSec === 0 || undoSecondsLeft <= 0) return undefined;
         const timer = window.setInterval(() => {
             setUndoSecondsLeft((prev) => Math.max(0, prev - 1));
         }, 1000);
         return () => window.clearInterval(timer);
-    }, [isGameRunning, undoSecondsLeft, setUndoSecondsLeft]);
+    }, [isGameRunning, undoWindowSec, undoSecondsLeft, setUndoSecondsLeft]);
 
-    // 2. Human Turn Tick (Pure state decrement)
+    // 2. Human Turn Tick (Skipped when turnLimitSec === 0 / Unlimited)
     useEffect(() => {
         if (!isGameRunning || isReplaying || gameState.isGameOver) return undefined;
-        if (gameState.currentPlayer.isComputer || turnSecondsLeft <= 0) return undefined;
+        if (turnLimitSec === 0 || gameState.currentPlayer.isComputer || turnSecondsLeft <= 0) {
+            return undefined;
+        }
 
         const timer = window.setInterval(() => {
             setTurnSecondsLeft((prev) => {
@@ -64,15 +69,16 @@ export function useGameTimers({
         gameState.isGameOver,
         gameState.currentPlayer.id,
         gameState.currentPlayer.isComputer,
+        turnLimitSec,
         turnSecondsLeft,
         setTurnSecondsLeft,
         sound,
     ]);
 
-    // 3. Handle Human Timeout Immediately When turnSecondsLeft Hits 0
+    // 3. Handle Human Timeout Immediately When turnSecondsLeft Hits 0 (Only if turnLimitSec > 0)
     useEffect(() => {
         if (!isGameRunning || isReplaying || gameState.isGameOver) return;
-        if (gameState.currentPlayer.isComputer || turnSecondsLeft > 0) return;
+        if (turnLimitSec === 0 || gameState.currentPlayer.isComputer || turnSecondsLeft > 0) return;
 
         const game = gameRef.current;
         const timedOutName = game.getCurrentPlayer().name;
@@ -92,9 +98,9 @@ export function useGameTimers({
         isReplaying,
         gameState.isGameOver,
         gameState.currentPlayer.isComputer,
+        turnLimitSec,
         turnSecondsLeft,
         aiThinkSec,
-        turnLimitSec,
         gameRef,
         setUndoSecondsLeft,
         setAiSecondsLeft,
@@ -103,7 +109,7 @@ export function useGameTimers({
         syncGame,
     ]);
 
-    // 4. AI Thinking Tick (Pure state decrement — never drops discs inside updater!)
+    // 4. AI Thinking Tick
     useEffect(() => {
         if (!isGameRunning || isReplaying || gameState.isGameOver) return undefined;
         if (!gameState.currentPlayer.isComputer || aiSecondsLeft <= 0) return undefined;
@@ -122,13 +128,13 @@ export function useGameTimers({
         setAiSecondsLeft,
     ]);
 
-    // 5. Execute Single AI Drop Cleanly When aiSecondsLeft Hits 0
+    // 5. Execute Single Smart AI Drop Cleanly When aiSecondsLeft Hits 0
     useEffect(() => {
         if (!isGameRunning || isReplaying || gameState.isGameOver) return;
         if (!gameState.currentPlayer.isComputer || aiSecondsLeft > 0) return;
 
         const game = gameRef.current;
-        const aiCol = game.getRandomValidColumn();
+        const aiCol = ConnectFourAI.getBestMove(game, aiDifficulty);
         if (aiCol !== -1 && game.dropDisc(aiCol)) {
             setUndoSecondsLeft(0);
             sound?.playDrop();
@@ -147,6 +153,7 @@ export function useGameTimers({
         gameState.isGameOver,
         gameState.currentPlayer.isComputer,
         aiSecondsLeft,
+        aiDifficulty,
         turnLimitSec,
         gameRef,
         setUndoSecondsLeft,

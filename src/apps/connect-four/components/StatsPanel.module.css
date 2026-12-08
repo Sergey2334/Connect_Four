@@ -78,7 +78,7 @@
 .metricsList {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     font-family: var(--mono);
     font-size: 12px;
     color: var(--text);
@@ -96,4 +96,50 @@
 
 .pointsIcon {
     color: var(--accent);
+}
+
+.streakBadge {
+    margin-top: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.streakIcon {
+    color: #f97316;
+}
+
+.streakBadge[data-hot='true'] {
+    color: #ea580c;
+    background: rgba(249, 115, 22, 0.12);
+    border-color: rgba(249, 115, 22, 0.45);
+    box-shadow: 0 0 12px rgba(249, 115, 22, 0.2);
+}
+
+:global(:root[data-theme='dark']) .streakBadge[data-hot='true'] {
+    color: #fb923c;
+}
+
+.drawsCard {
+    padding: 10px 14px;
+}
+
+.drawsIcon {
+    color: var(--accent-secondary);
+}
+
+.drawsText {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
 }

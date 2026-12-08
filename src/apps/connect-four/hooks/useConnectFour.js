@@ -1,4 +1,4 @@
-import {useCallback, useRef, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {BOARD_CONSTRAINTS, PLAYER_COLORS, TIMER_CONFIG} from '../config/gameConfig.js';
 import {ConnectFourGame} from '../models/ConnectFourGame.js';
 import {StatsStorage} from '../services/StatsStorage.js';
@@ -27,24 +27,47 @@ export function useConnectFour(sound = null) {
 
     const [gameState, setGameState] = useState(() => gameRef.current.getStateSnapshot());
 
-    const {config, setConfig, buildPlayersList} = useGameConfig({
+    const {config, setConfig: rawSetConfig, buildPlayersList} = useGameConfig({
         gameRef,
         isGameRunning,
         isReplaying,
         setGameState,
     });
 
+    // Keep live turn countdown synced when user switches Turn slider to/from Unlimited
+    useEffect(() => {
+        setTurnSecondsLeft(config.turnLimitSec);
+    }, [config.turnLimitSec]);
+
     const recordMatchEnd = useCallback((finishedGame) => {
         const p1Discs = finishedGame.countDiscsByColor(finishedGame.players[0].color);
         const p2Discs = finishedGame.countDiscsByColor(finishedGame.players[1].color);
+        const isP1Win = finishedGame.winner?.id === 'P1';
+        const isP2Win = finishedGame.winner?.id === 'P2';
 
         setStats((prev) => {
+            const nextP1Streak = isP1Win
+                ? (prev.p1Streak || 0) + 1
+                : isP2Win
+                    ? 0
+                    : prev.p1Streak || 0;
+
+            const nextP2Streak = isP2Win
+                ? (prev.p2Streak || 0) + 1
+                : isP1Win
+                    ? 0
+                    : prev.p2Streak || 0;
+
             const updated = {
                 p1Points: prev.p1Points + p1Discs,
                 p2Points: prev.p2Points + p2Discs,
-                wins: prev.wins + (finishedGame.winner?.id === 'P1' ? 1 : 0),
-                losses: prev.losses + (finishedGame.winner?.id === 'P2' ? 1 : 0),
+                wins: prev.wins + (isP1Win ? 1 : 0),
+                losses: prev.losses + (isP2Win ? 1 : 0),
                 draws: prev.draws + (finishedGame.isDraw ? 1 : 0),
+                p1Streak: nextP1Streak,
+                p1BestStreak: Math.max(prev.p1BestStreak || 0, nextP1Streak),
+                p2Streak: nextP2Streak,
+                p2BestStreak: Math.max(prev.p2BestStreak || 0, nextP2Streak),
             };
             StatsStorage.save(updated);
             return updated;
@@ -56,7 +79,9 @@ export function useConnectFour(sound = null) {
         gameState,
         isGameRunning,
         isReplaying,
+        aiDifficulty: config.aiDifficulty,
         turnLimitSec: config.turnLimitSec,
+        undoWindowSec: config.undoWindowSec,
         aiThinkSec: config.aiThinkSec,
         replayIntervalSec: config.replayIntervalSec,
         turnSecondsLeft,
@@ -72,6 +97,23 @@ export function useConnectFour(sound = null) {
         recordMatchEnd,
         sound,
     });
+
+    const handleResetToDefaults = useCallback(() => {
+        stopReplay();
+        setIsGameRunning(false);
+        setUndoSecondsLeft(0);
+        setAiSecondsLeft(0);
+        setTurnSecondsLeft(TIMER_CONFIG.TURN_LIMIT_SEC);
+        rawSetConfig.resetToDefaults();
+    }, [stopReplay, rawSetConfig]);
+
+    const setConfig = useMemo(
+        () => ({
+            ...rawSetConfig,
+            resetToDefaults: handleResetToDefaults,
+        }),
+        [rawSetConfig, handleResetToDefaults]
+    );
 
     const startGame = useCallback(() => {
         stopReplay();
@@ -131,15 +173,17 @@ export function useConnectFour(sound = null) {
 
     const handleUndo = useCallback(() => {
         const game = gameRef.current;
-        if (undoSecondsLeft <= 0 || game.isGameOver()) return;
+        const canUnlimitedUndo = config.undoWindowSec === 0 && game.moveHistory.length > 0;
+        if ((!canUnlimitedUndo && undoSecondsLeft <= 0) || game.isGameOver()) return;
+
         if (game.undoLastMove()) {
             sound?.playUndo();
             setUndoSecondsLeft(0);
             setAiSecondsLeft(0);
             setTurnSecondsLeft(config.turnLimitSec);
-            setGameState(game.getStateSnapshot());
+            setGameState(gameRef.current.getStateSnapshot());
         }
-    }, [undoSecondsLeft, sound, config.turnLimitSec]);
+    }, [config.undoWindowSec, undoSecondsLeft, sound, config.turnLimitSec]);
 
     const resetStats = useCallback(() => setStats(StatsStorage.clear()), []);
 
